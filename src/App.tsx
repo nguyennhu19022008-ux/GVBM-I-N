@@ -330,51 +330,51 @@ export function App() {
         isAdminAuthenticated={isAdminAuthenticated}
       />
 
-      {/* Main View Router */}
+      {/* Main View Router with Smooth GPU Page Transition */}
       <main className="w-full flex-1">
-        
-        {/* VIEW 1: CỔNG KẾT NỐI (LANDING PAGE NHẬT BÁO KÝ ỨC) */}
-        {currentView === 'portal' && (
-          <PortalLandingView
-            onGoToGrade={handleGoToGrade}
-            onGoToLearning={() => handleNavigateView('learning')}
-            onSelectTimelineEvent={(evt) => setSelectedTimelineEvent(evt)}
-            onGoToQuizByTopic={handleGoToQuizByTopic}
-            onGoToDownloadByTopic={handleGoToDownloadByTopic}
-          />
-        )}
+        <div key={currentView} className="animate-pageEnter">
+          {/* VIEW 1: CỔNG KẾT NỐI (LANDING PAGE NHẬT BÁO KÝ ỨC) */}
+          {currentView === 'portal' && (
+            <PortalLandingView
+              onGoToGrade={handleGoToGrade}
+              onGoToLearning={() => handleNavigateView('learning')}
+              onSelectTimelineEvent={(evt) => setSelectedTimelineEvent(evt)}
+              onGoToQuizByTopic={handleGoToQuizByTopic}
+              onGoToDownloadByTopic={handleGoToDownloadByTopic}
+            />
+          )}
 
-        {/* VIEW 2: GIẢNG ĐƯỜNG HỌC TẬP & TƯƠNG TÁC (KHỐI 10 - 11 - 12) */}
-        {currentView === 'learning' && (
-          <LearningHubView
-            initialGrade={learningGrade}
-            hasSelectedGrade={hasSelectedGrade}
-            onConfirmGrade={(g) => {
-              setLearningGrade(g);
-              setHasSelectedGrade(true);
-            }}
-            onResetGradeSelection={() => setHasSelectedGrade(false)}
-            onSelectExam={handleStartExam}
-            onSubmitFeedback={handleSubmitFeedback}
-            customResources={customResources}
-          />
-        )}
+          {/* VIEW 2: GIẢNG ĐƯỜNG HỌC TẬP & TƯƠNG TÁC (KHỐI 10 - 11 - 12) */}
+          {currentView === 'learning' && (
+            <LearningHubView
+              initialGrade={learningGrade}
+              hasSelectedGrade={hasSelectedGrade}
+              onConfirmGrade={(g) => {
+                setLearningGrade(g);
+                setHasSelectedGrade(true);
+              }}
+              onResetGradeSelection={() => setHasSelectedGrade(false)}
+              onSelectExam={handleStartExam}
+              onSubmitFeedback={handleSubmitFeedback}
+              customResources={customResources}
+            />
+          )}
 
-        {/* VIEW 3: KHU VỰC QUẢN TRỊ GIÁO VIÊN (ADMIN DASHBOARD) */}
-        {currentView === 'admin' && isAdminAuthenticated && (
-          <AdminDashboardView
-            resources={customResources}
-            feedbackList={feedbackList}
-            currentTeacherEmail={currentTeacherEmail}
-            currentTeacherName={currentTeacherName}
-            onAddResource={handleAddResource}
-            onUpdateResource={handleUpdateResource}
-            onDeleteResource={handleDeleteResource}
-            onResolveFeedback={handleResolveFeedback}
-            onLogout={handleAdminLogout}
-          />
-        )}
-
+          {/* VIEW 3: KHU VỰC QUẢN TRỊ GIÁO VIÊN (ADMIN DASHBOARD) */}
+          {currentView === 'admin' && isAdminAuthenticated && (
+            <AdminDashboardView
+              resources={customResources}
+              feedbackList={feedbackList}
+              currentTeacherEmail={currentTeacherEmail}
+              currentTeacherName={currentTeacherName}
+              onAddResource={handleAddResource}
+              onUpdateResource={handleUpdateResource}
+              onDeleteResource={handleDeleteResource}
+              onResolveFeedback={handleResolveFeedback}
+              onLogout={handleAdminLogout}
+            />
+          )}
+        </div>
       </main>
 
       {/* Footer 16:9 Full-Bleed */}

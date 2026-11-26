@@ -172,20 +172,36 @@
 }
 
 /* Animations */
-@keyframes fadeSlideUp {
+@keyframes pageEnter {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-pageEnter {
+  animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-fadeSlideUp,
 .animate-fadeUp {
-  animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes editorialPhotoReveal {
@@ -244,9 +260,10 @@
     width: auto;
   }
 
+  .animate-pageEnter,
   .animate-editorialPhoto,
   .animate-fadeSlideUp {
-    animation-duration: 0.16s;
+    animation-duration: 0.14s;
   }
 }
 

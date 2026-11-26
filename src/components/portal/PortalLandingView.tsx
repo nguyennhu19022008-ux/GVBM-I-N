@@ -3,6 +3,7 @@ import { GraduationCap, ArrowRight, Flame, Clock } from 'lucide-react';
 import { CinematicFilmstripReel } from './CinematicFilmstripReel';
 import { TeacherProfileSection } from './TeacherProfileSection';
 import { WartimeStoriesSection } from './WartimeStoriesSection';
+import { Artifacts3DSection } from './Artifacts3DSection';
 import { TimelineSection } from '../TimelineSection';
 import type { TimelineEvent } from '../../data/historyData';
 import { useCinematicScroll } from '../../utils/useCinematicScroll';
@@ -169,22 +170,28 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-[#3F4B4E]">
                   <span className="font-semibold text-[#0A1418]">Điểm dừng trên trang:</span>
                   <button
+                    onClick={() => scrollToSection('teacher-section')}
+                    className="hover:text-[#9C3B32] transition-colors cursor-pointer underline underline-offset-4 decoration-[#0A1418]/20"
+                  >
+                    1. Hồ sơ sư phạm
+                  </button>
+                  <button
                     onClick={() => scrollToSection('gallery-section')}
                     className="hover:text-[#9C3B32] transition-colors cursor-pointer underline underline-offset-4 decoration-[#0A1418]/20"
                   >
-                    1. Phòng ảnh tư liệu
+                    2. Phòng ảnh tư liệu
+                  </button>
+                  <button
+                    onClick={() => scrollToSection('artifacts-3d-section')}
+                    className="hover:text-[#9C3B32] transition-colors cursor-pointer underline underline-offset-4 decoration-[#0A1418]/20"
+                  >
+                    3. Hiện vật 3D
                   </button>
                   <button
                     onClick={() => scrollToSection('timeline-section')}
                     className="hover:text-[#9C3B32] transition-colors cursor-pointer underline underline-offset-4 decoration-[#0A1418]/20"
                   >
-                    2. Trục thời gian 10–11–12
-                  </button>
-                  <button
-                    onClick={() => scrollToSection('teacher-section')}
-                    className="hover:text-[#9C3B32] transition-colors cursor-pointer underline underline-offset-4 decoration-[#0A1418]/20"
-                  >
-                    3. Hồ sơ sư phạm
+                    4. Trục thời gian 10–11–12
                   </button>
                 </div>
               </div>
@@ -259,23 +266,27 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
       </section>
 
       {/* ===================================================================== */}
-      {/* TẦNG 2 (NỀN TỐI ĐỒNG NHẤT #0A1418): DẢI ẢNH KHÔNG LẶP + BÁO ẢNH + LÃNH TỤ */}
+      {/* HỒ SƠ SƯ PHẠM (NGAY DƯỚI HERO, ĐỒNG BỘ NỀN SÁNG #F3EFE5)            */}
+      {/* ===================================================================== */}
+      <TeacherProfileSection />
+
+      {/* ===================================================================== */}
+      {/* TẦNG 2 (NỀN TỐI ĐỒNG NHẤT #0A1418): DẢI ẢNH + BÁO ẢNH + HIỆN VẬT 3D   */}
       {/* ===================================================================== */}
       <div id="gallery-section" className="bg-[#0A1418] text-[#FAF8F1]">
         <CinematicFilmstripReel onSelectEvent={onSelectTimelineEvent} />
         <WartimeStoriesSection />
+        <Artifacts3DSection />
       </div>
 
       {/* ===================================================================== */}
-      {/* TẦNG 3 (NỀN SÁNG #FAF8F1 / #F3EFE5): TRỤC THỜI GIAN 3 KHỐI + HỒ SƠ SƯ PHẠM */}
+      {/* TẦNG 3 (NỀN SÁNG #FAF8F1): TRỤC THỜI GIAN 3 KHỐI LỚP                  */}
       {/* ===================================================================== */}
       <TimelineSection
         onSelectEventDetail={onSelectTimelineEvent}
         onGoToQuiz={onGoToQuizByTopic}
         onGoToDownload={onGoToDownloadByTopic}
       />
-
-      <TeacherProfileSection />
     </div>
   );
 };

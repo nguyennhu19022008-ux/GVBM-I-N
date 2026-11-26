@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function useCinematicScroll(isReady: boolean = true) {
   useEffect(() => {
@@ -12,7 +13,7 @@ export function useCinematicScroll(isReady: boolean = true) {
     if (prefersReducedMotion || window.innerWidth < 768) return;
 
     const ctx = gsap.context(() => {
-      // 0. Hero Masked Editorial Opening Timeline (Fast & authoritative: ~0.75s)
+      // 0. Hero Masked Editorial Opening Timeline (Snappy & GPU-accelerated)
       const heroTitle = document.querySelector('.hero-masked-title');
       const heroStaggerItems = document.querySelectorAll('.hero-stagger-item');
       const heroWatermark = document.querySelector('.hero-watermark');
@@ -23,65 +24,65 @@ export function useCinematicScroll(isReady: boolean = true) {
         if (heroTitle) {
           heroTl.fromTo(
             heroTitle,
-            { clipPath: 'inset(0 0 100% 0)', y: 18 },
-            { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 0.68, clearProps: 'clipPath,transform' }
+            { clipPath: 'inset(0 0 100% 0)', y: 14 },
+            { clipPath: 'inset(0 0 0% 0)', y: 0, duration: 0.56, clearProps: 'clipPath,transform' }
           );
         }
 
         if (heroStaggerItems.length > 0) {
           heroTl.fromTo(
             heroStaggerItems,
-            { opacity: 0, y: 16 },
+            { opacity: 0, y: 12 },
             {
               opacity: 1,
               y: 0,
-              duration: 0.5,
-              stagger: 0.07,
+              duration: 0.42,
+              stagger: 0.055,
               clearProps: 'transform,opacity',
             },
-            heroTitle ? '-=0.45' : 0
+            heroTitle ? '-=0.38' : 0
           );
         }
       }
 
       if (heroWatermark) {
         gsap.to(heroWatermark, {
-          yPercent: -18,
+          yPercent: -14,
           ease: 'none',
           scrollTrigger: {
             trigger: heroWatermark.parentElement || document.body,
             start: 'top top',
             end: 'bottom top',
-            scrub: true,
+            scrub: 0.5,
           },
         });
       }
 
-      // 1. Hero Background Parallax
+      // 1. Hero Background Parallax (Smoothed scrub)
       const heroBg = document.querySelector('.hero-bg-parallax');
       if (heroBg) {
         gsap.to(heroBg, {
-          yPercent: 18,
+          yPercent: 14,
           ease: 'none',
           scrollTrigger: {
             trigger: heroBg.parentElement || document.body,
             start: 'top top',
             end: 'bottom top',
-            scrub: true,
+            scrub: 0.5,
           },
         });
       }
 
-      // 2. Cinematic Section Scroll Reveals (Fade in & Slide up on scroll, clearProps so nothing stays hidden)
+      // 2. Cinematic Section Scroll Reveals (Crisp GPU transform & opacity)
       const revealElements = document.querySelectorAll('.cinematic-scroll-reveal');
       revealElements.forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 32 },
+          { opacity: 0, y: 20 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.75,
+            duration: 0.52,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -98,17 +99,17 @@ export function useCinematicScroll(isReady: boolean = true) {
       if (leaderCards.length > 0) {
         gsap.fromTo(
           leaderCards,
-          { opacity: 0, y: 36 },
+          { opacity: 0, y: 22 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.72,
-            stagger: 0.1,
+            duration: 0.52,
+            stagger: 0.075,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: leaderCards[0].parentElement || leaderCards[0],
-              start: 'top 88%',
+              start: 'top 90%',
               toggleActions: 'play none none none',
             },
           }
@@ -120,12 +121,12 @@ export function useCinematicScroll(isReady: boolean = true) {
       if (campaignCards.length > 0) {
         gsap.fromTo(
           campaignCards,
-          { opacity: 0, y: 28 },
+          { opacity: 0, y: 18 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.65,
-            stagger: 0.08,
+            duration: 0.48,
+            stagger: 0.065,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -137,17 +138,17 @@ export function useCinematicScroll(isReady: boolean = true) {
         );
       }
 
-      // 5. Archival Parallax Background Layers in other sections
+      // 5. Archival Parallax Background Layers (Smoothed scrub)
       const parallaxLayers = document.querySelectorAll('.archival-parallax-bg');
       parallaxLayers.forEach((layer) => {
         gsap.to(layer, {
-          yPercent: 14,
+          yPercent: 10,
           ease: 'none',
           scrollTrigger: {
             trigger: layer.parentElement || layer,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: true,
+            scrub: 0.6,
           },
         });
       });
@@ -162,7 +163,7 @@ export function useCinematicScroll(isReady: boolean = true) {
             const obj = { val: 0 };
             gsap.to(obj, {
               val: num,
-              duration: 1.35,
+              duration: 1.1,
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: statEl,
@@ -182,7 +183,7 @@ export function useCinematicScroll(isReady: boolean = true) {
     });
 
     const handleRefresh = () => ScrollTrigger.refresh();
-    const timer = setTimeout(handleRefresh, 220);
+    const timer = setTimeout(handleRefresh, 180);
     window.addEventListener('load', handleRefresh);
 
     return () => {
