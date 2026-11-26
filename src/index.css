@@ -252,7 +252,7 @@
 
 .animate-filmstrip:hover,
 .animate-filmstrip.is-paused {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 /* 35mm Archival Filmstrip Perforation Track */

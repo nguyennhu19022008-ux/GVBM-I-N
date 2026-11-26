@@ -1,98 +1,98 @@
-import React, { useState, useRef } from 'react';
-import { Film, Play, Pause, ChevronLeft, ChevronRight, Eye, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { Film, Pause, Play, Eye } from 'lucide-react';
 import type { TimelineEvent } from '../../data/historyData';
 import { TIMELINE_EVENTS } from '../../data/historyData';
 
 interface FilmstripFrame {
   id: string;
   year: string;
-  exactDate?: string;
+  gradeLabel: string;
   title: string;
-  subtitle: string;
   imageUrl: string;
+  imageSource: string;
   caption: string;
   eventRefId?: string;
 }
 
 const ARCHIVAL_FRAMES: FilmstripFrame[] = [
   {
+    id: 'frame-1010',
+    year: 'Thế kỷ X–XIX',
+    gradeLabel: 'Khối 10',
+    title: 'Văn Minh Đại Việt & Kinh Đô Thăng Long',
+    imageUrl: '/images/cot-co-ha-noi.jpg',
+    imageSource: 'Lưu trữ Di sản Thăng Long',
+    caption: 'Biểu tượng độc lập tự chủ và bản sắc văn hóa dân tộc qua các triều đại.',
+    eventRefId: 'van-minh-dai-viet-10',
+  },
+  {
+    id: 'frame-1911',
+    year: '1911',
+    gradeLabel: 'Khối 11',
+    title: 'Ra Đi Tìm Đường Cứu Nước',
+    imageUrl: '/images/ho-chi-minh.jpg',
+    imageSource: 'Bảo tàng Hồ Chí Minh',
+    caption: 'Nguyễn Tất Thành rời bến Nhà Rồng mở ra hành trình tìm chân lý cứu nước.',
+    eventRefId: 'nguyen-tat-thanh-1911',
+  },
+  {
     id: 'frame-1945',
-    year: '1945',
-    exactDate: '02/09/1945',
-    title: 'Tuyên Ngôn Độc Lập',
-    subtitle: 'Khai sinh nước Việt Nam Dân chủ Cộng hòa',
+    year: '02/09/1945',
+    gradeLabel: 'Khối 12',
+    title: 'Tuyên Ngôn Độc Lập Tại Ba Đình',
     imageUrl: '/images/ba-dinh-1945.jpg',
-    caption: 'Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập tại Quảng trường Ba Đình lịch sử.',
+    imageSource: 'TTXVN',
+    caption: 'Khai sinh nước Việt Nam Dân chủ Cộng hòa tại Quảng trường Ba Đình.',
     eventRefId: 'cach-mang-thang-tam-1945',
   },
   {
     id: 'frame-1954',
-    year: '1954',
-    exactDate: '07/05/1954',
+    year: '07/05/1954',
+    gradeLabel: 'Khối 12',
     title: 'Chiến Thắng Điện Biên Phủ',
-    subtitle: 'Lừng lẫy năm châu, chấn động địa cầu',
     imageUrl: '/images/dien-bien-phu-1954.jpg',
-    caption: 'Lá cờ Quyết chiến Quyết thắng tung bay trên nóc hầm De Castries chiều 7/5/1954.',
+    imageSource: 'Bảo tàng LS Quân sự VN',
+    caption: 'Cờ Quyết chiến Quyết thắng tung bay trên nóc hầm De Castries.',
     eventRefId: 'dien-bien-phu-1954',
   },
   {
     id: 'frame-1959',
-    year: '1959',
-    exactDate: '19/05/1959',
-    title: 'Mở Tuyến Đường Trường Sơn',
-    subtitle: 'Đoàn 559 xẻ dọc Trường Sơn đi cứu nước',
+    year: '1959–1975',
+    gradeLabel: 'Khối 12',
+    title: 'Tuyến Lửa Trường Sơn Huyền Thoại',
     imageUrl: '/images/duong-truong-son.jpg',
-    caption: 'Đoàn xe vận tải vượt mưa bom bão đạn chi viện sức người sức của cho tiền tuyến.',
+    imageSource: 'TTXVN',
+    caption: 'Mạch máu chi viện chiến lược nối liền hậu phương lớn và tiền tuyến lớn.',
     eventRefId: 'dong-khoi-1960',
   },
   {
     id: 'frame-1968',
-    year: '1968',
-    exactDate: '30/01/1968',
+    year: '30/01/1968',
+    gradeLabel: 'Khối 12',
     title: 'Tổng Tiến Công Tết Mậu Thân',
-    subtitle: 'Đòn sấm sét đánh sập ý chí xâm lược của đế quốc',
     imageUrl: '/images/tet-mau-than-1968.jpg',
-    caption: 'Cuộc tổng tiến công và nổi dậy đồng loạt tại khắp các đô thị miền Nam.',
+    imageSource: 'Bảo tàng LS Quân sự VN',
+    caption: 'Bước ngoặt làm phá sản chiến lược Chiến tranh cục bộ của Mỹ.',
     eventRefId: 'mau-than-1968',
   },
   {
     id: 'frame-1972',
-    year: '1972',
-    exactDate: '18 - 30/12/1972',
+    year: '12/1972',
+    gradeLabel: 'Khối 12',
     title: 'Điện Biên Phủ Trên Không',
-    subtitle: '12 ngày đêm rực lửa bảo vệ bầu trời Thủ đô',
     imageUrl: '/images/ha-noi-1972.jpg',
-    caption: 'Quân dân Hà Nội bắn rơi pháo đài bay B-52, buộc Mỹ ký kết Hiệp định Paris.',
-    eventRefId: 'dien-bien-phu-tren-khong-1972',
-  },
-  {
-    id: 'frame-1973',
-    year: '1973',
-    exactDate: '27/01/1973',
-    title: 'Ký Kết Hiệp Định Paris',
-    subtitle: 'Thắng lợi trên bàn đàm phán, Mỹ rút quân',
-    imageUrl: '/images/hiep-dinh-paris-1973.jpg',
-    caption: 'Ký kết hiệp định chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.',
+    imageSource: 'TTXVN',
+    caption: '12 ngày đêm bảo vệ bầu trời Thủ đô, buộc Mỹ ký Hiệp định Paris.',
     eventRefId: 'dien-bien-phu-tren-khong-1972',
   },
   {
     id: 'frame-1975',
-    year: '1975',
-    exactDate: '30/04/1975',
+    year: '30/04/1975',
+    gradeLabel: 'Khối 12',
     title: 'Đại Thắng Mùa Xuân 1975',
-    subtitle: 'Chiến dịch Hồ Chí Minh giải phóng miền Nam',
     imageUrl: '/images/giai-phong-1975.jpg',
-    caption: 'Xe tăng 390 húc đổ cổng Dinh Độc Lập trưa 30/4/1975, giang sơn thu về một mối.',
-    eventRefId: 'dai-thang-mua-xuan-1975',
-  },
-  {
-    id: 'frame-1976',
-    year: '1976',
-    exactDate: 'Tháng 7/1976',
-    title: 'Cột Cờ Hà Nội Tung Bay',
-    subtitle: 'Nước Cộng hòa XHCN Việt Nam thống nhất',
-    imageUrl: '/images/cot-co-ha-noi.jpg',
-    caption: 'Lá cờ đỏ sao vàng kiêu hãnh trên đỉnh Cột cờ Hà Nội chào đón kỷ nguyên hòa bình.',
+    imageSource: 'TTXVN',
+    caption: 'Xe tăng 390 tiến vào Dinh Độc Lập, thu non sông về một mối.',
     eventRefId: 'dai-thang-mua-xuan-1975',
   },
 ];
@@ -102,11 +102,7 @@ interface CinematicFilmstripReelProps {
 }
 
 export const CinematicFilmstripReel: React.FC<CinematicFilmstripReelProps> = ({ onSelectEvent }) => {
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  // Duplicate frames array to create continuous seamless infinite loop
-  const duplicatedFrames = [...ARCHIVAL_FRAMES, ...ARCHIVAL_FRAMES];
+  const [isPaused, setIsPaused] = useState<boolean>(false);
 
   const handleFrameClick = (frame: FilmstripFrame) => {
     if (onSelectEvent && frame.eventRefId) {
@@ -117,157 +113,99 @@ export const CinematicFilmstripReel: React.FC<CinematicFilmstripReelProps> = ({ 
     }
   };
 
-  const handleScroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const offset = direction === 'left' ? -380 : 380;
-      scrollContainerRef.current.scrollBy({ left: offset, behavior: 'smooth' });
-    }
-  };
+  const loopFrames = [...ARCHIVAL_FRAMES, ...ARCHIVAL_FRAMES];
 
   return (
-    <section className="w-full bg-[#071216] text-[#FAF8F1] py-8 lg:py-12 relative overflow-hidden border-t border-b border-[#E5C985]/20 select-none">
-      
-      {/* Cinematic Ambient Background Lighting */}
-      <div className="absolute inset-0 bg-radial from-[#10252B] via-[#071216] to-[#040D11] pointer-events-none" />
-      <div 
-        className="absolute inset-0 opacity-15 mix-blend-overlay pointer-events-none bg-cover bg-center filter contrast-125"
-        style={{ backgroundImage: `url('/images/quang-truong-ba-dinh.jpg')` }}
-      />
-
+    <section className="w-full bg-[#0A1418] text-[#FAF8F1] pt-12 pb-10 lg:pt-16 lg:pb-14 relative overflow-hidden border-b border-white/10">
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 relative z-10">
-        
-        {/* Top Header of the Filmstrip Reel */}
-        <div className="cinematic-scroll-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        {/* Header with Auto-Loop Status & Pause/Play Control */}
+        <div className="cinematic-scroll-reveal flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <div className="text-left">
-            <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#E5C985] uppercase mb-1">
+            <div className="flex items-center gap-2 text-xs font-sans font-semibold text-[#E5C985] mb-1.5">
               <Film className="w-4 h-4 text-[#C69A47]" />
-              <span>DẢI PHIM TƯ LIỆU QUỐC GIA 1945 — 1975</span>
-              <span className="hidden sm:inline text-white/40">• 35MM ARCHIVAL REEL</span>
+              <span>Phòng trưng bày ảnh tư liệu · Tự động vòng lặp qua 3 khối lớp</span>
             </div>
-            <h3 className="font-playfair text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Biên Niên Sử Hình Ảnh Chiến Đấu & Khát Vọng Độc Lập
-            </h3>
+            <h2 className="font-playfair text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
+              Biên Niên Sử Hình Ảnh Qua Ba Khối Lớp
+            </h2>
           </div>
 
-          {/* Interactive Player Controls */}
-          <div className="flex items-center gap-2.5 self-start sm:self-auto font-mono text-xs">
+          <div className="flex items-center gap-3 self-start sm:self-auto text-xs font-mono">
+            <span className="text-[#E2E8F0]">
+              {ARCHIVAL_FRAMES.length} mốc · Rê chuột để dừng
+            </span>
             <button
-              onClick={() => setIsPlaying(!isPlaying)}
-              className="px-4 py-1.5 rounded-full bg-white/10 hover:bg-[#9C3B32] text-[#E5C985] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
-              title={isPlaying ? 'Tạm dừng chuyển động' : 'Tiếp tục chuyển động'}
+              type="button"
+              onClick={() => setIsPaused((prev) => !prev)}
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#9C3B32] text-white font-semibold transition-colors cursor-pointer"
+              title={isPaused ? 'Tiếp tục vòng lặp' : 'Tạm dừng vòng lặp'}
+              aria-label={isPaused ? 'Tiếp tục vòng lặp' : 'Tạm dừng vòng lặp'}
             >
-              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span className="uppercase text-[11px] font-bold">{isPlaying ? 'TẠM DỪNG' : 'CHUYỂN ĐỘNG'}</span>
+              {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+              <span>{isPaused ? 'Chạy tiếp' : 'Tạm dừng'}</span>
             </button>
-
-            <div className="hidden sm:flex items-center gap-1.5">
-              <button
-                onClick={() => handleScroll('left')}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#9C3B32] text-white flex items-center justify-center transition-colors cursor-pointer"
-                title="Tua về trước"
-                aria-label="Tua về trước"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => handleScroll('right')}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#9C3B32] text-white flex items-center justify-center transition-colors cursor-pointer"
-                title="Tua tiếp theo"
-                aria-label="Tua tiếp theo"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
           </div>
         </div>
-
       </div>
 
-      {/* ========================================================================= */}
-      {/* 35MM CONTINUOUS CINEMATIC FILMSTRIP REEL CONTAINER                        */}
-      {/* ========================================================================= */}
-      <div className="relative w-full overflow-hidden py-3">
-        
-        {/* Top 35mm Sprocket Perforations Track */}
-        <div className="w-full h-3 filmstrip-sprockets opacity-40 mb-2 pointer-events-none" />
-
-        {/* Subtle Archival Edge Vignette Fade on Desktop */}
-        <div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#071216] to-transparent z-20" />
-        <div className="hidden md:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#071216] to-transparent z-20" />
-
-        {/* Scrollable Marquee Window */}
+      {/* Auto-Looping Filmstrip Track (Paused on hover; clean horizontal scroll on mobile) */}
+      <div className="w-full overflow-x-auto md:overflow-hidden no-scrollbar">
         <div
-          ref={scrollContainerRef}
-          className="w-full overflow-x-auto no-scrollbar scroll-smooth"
+          className={`animate-filmstrip gap-6 px-5 sm:px-10 lg:px-14 pb-2 ${
+            isPaused ? 'is-paused' : ''
+          }`}
         >
-          <div
-            className={`group/reel animate-filmstrip flex gap-6 px-4 ${!isPlaying ? 'is-paused' : ''}`}
-          >
-            {duplicatedFrames.map((frame, index) => (
+          {loopFrames.map((frame, idx) => {
+            const isDuplicate = idx >= ARCHIVAL_FRAMES.length;
+            return (
               <div
-                key={`${frame.id}-${index}`}
+                key={`${frame.id}-${idx}`}
                 onClick={() => handleFrameClick(frame)}
-                className="group relative w-72 sm:w-80 shrink-0 cursor-pointer rounded-2xl overflow-hidden bg-[#0A1418]/90 border border-[#E5C985]/15 hover:border-[#E5C985]/70 transition-all duration-300 text-left shadow-lg md:hover:-translate-y-1.5 md:group-hover/reel:[&:not(:hover)]:opacity-70"
+                className={`group relative w-76 sm:w-84 shrink-0 cursor-pointer rounded-2xl overflow-hidden bg-[#102026] border border-white/12 hover:border-[#E5C985]/70 transition-all duration-300 text-left shadow-md md:hover:-translate-y-1 ${
+                  isDuplicate ? 'hidden md:block' : ''
+                }`}
               >
-                {/* Photo Viewport */}
                 <div className="relative aspect-16/10 w-full overflow-hidden bg-stone-950">
                   <img
                     src={frame.imageUrl}
                     alt={frame.title}
-                    className="w-full h-full object-cover grayscale-25 contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                    loading="lazy"
+                    className="w-full h-full object-cover contrast-108 group-hover:scale-104 transition-transform duration-500"
                   />
-                  
-                  {/* Year Timestamp Pill */}
-                  <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#0A1418]/85 backdrop-blur-xs text-[#E5C985] text-[11px] font-mono font-bold tracking-wider">
-                    Năm {frame.year}
-                  </div>
 
-                  {/* Hover Quick-Inspect Overlay */}
-                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-xs font-mono uppercase text-white font-bold backdrop-blur-2xs">
-                    <Eye className="w-4 h-4 text-[#E5C985]" />
-                    <span>MỞ HỒ SƠ LỊCH SỬ</span>
-                  </div>
-                </div>
-
-                {/* Caption & Metadata Beneath Photo */}
-                <div className="p-3.5 space-y-1 bg-[#0A1418]">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[#E5C985] uppercase">
-                    <span>{frame.exactDate || frame.year}</span>
-                    <span className="text-[#687477] font-semibold group-hover:text-[#E5C985] transition-colors">
-                      CHI TIẾT →
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#0A1418]/90 text-[#E5C985] text-xs font-mono font-bold">
+                      {frame.year}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#9C3B32] text-white text-xs font-sans font-semibold">
+                      {frame.gradeLabel}
                     </span>
                   </div>
 
-                  <h4 className="font-playfair text-base font-bold text-white group-hover:text-[#E5C985] transition-colors line-clamp-1">
-                    {frame.title}
-                  </h4>
+                  <div className="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2 text-xs text-white font-semibold">
+                    <Eye className="w-4 h-4 text-[#E5C985]" />
+                    <span>Xem hồ sơ sự kiện</span>
+                  </div>
+                </div>
 
-                  <p className="text-[11px] text-[#FAF8F1]/70 font-sans line-clamp-2 leading-relaxed">
+                <div className="p-4 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs text-[#E2E8F0]/80">
+                    <span>Nguồn: {frame.imageSource}</span>
+                    <span className="text-[#E5C985] font-semibold">Chi tiết →</span>
+                  </div>
+
+                  <h3 className="font-playfair text-base font-bold text-white group-hover:text-[#E5C985] transition-colors line-clamp-1">
+                    {frame.title}
+                  </h3>
+
+                  <p className="text-xs text-[#E2E8F0]/85 font-sans line-clamp-2 leading-relaxed">
                     {frame.caption}
                   </p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom 35mm Sprocket Perforations Track */}
-        <div className="w-full h-3 filmstrip-sprockets opacity-40 mt-2 pointer-events-none" />
-
-      </div>
-
-      {/* Bottom Sub-Ticker Bar */}
-      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 pt-3 flex flex-wrap items-center justify-between text-[11px] font-mono text-[#FAF8F1]/60">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-[#E5C985]" />
-          <span>Rà chuột vào ảnh để tạm dừng • Bấm vào khung hình để đọc toàn văn sự kiện</span>
-        </div>
-        <div className="hidden md:block">
-          <span>NGUỒN ẢNH: TTXVN · VIỆN LỊCH SỬ QUÂN SỰ · LƯU TRỮ QUỐC GIA</span>
+            );
+          })}
         </div>
       </div>
-
     </section>
   );
 };

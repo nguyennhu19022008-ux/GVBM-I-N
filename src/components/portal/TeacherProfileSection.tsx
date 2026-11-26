@@ -12,7 +12,7 @@ export const TeacherProfileSection: React.FC = () => {
   };
 
   return (
-    <section className="w-full py-16 lg:py-24 bg-[#F3EFE5] text-left relative overflow-hidden">
+    <section id="teacher-section" className="w-full py-16 lg:py-24 bg-[#F3EFE5] text-left relative overflow-hidden">
       {/* Prominent Architectural & Flag Tower Background Blend with Parallax */}
       <div 
         className="archival-parallax-bg will-change-transform absolute inset-0 bg-cover bg-center opacity-20 mix-blend-multiply pointer-events-none image-blend-radial select-none filter contrast-110"
@@ -31,16 +31,16 @@ export const TeacherProfileSection: React.FC = () => {
         {/* Section Header */}
         <div className="cinematic-scroll-reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#9C3B32] uppercase mb-1.5">
-              <span>HỒ SƠ SƯ PHẠM</span>
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold tracking-wider text-[#9C3B32] mb-1.5">
+              <span>Hồ sơ sư phạm</span>
               <span>•</span>
-              <span>NGƯỜI TRUYỀN LỬA SỬ VIỆT</span>
+              <span>Người truyền lửa Sử Việt</span>
             </div>
             <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl font-black text-[#0A1418] tracking-tight">
               Người Đồng Hành Cùng Bạn Qua Từng Mốc Son
             </h2>
           </div>
-          <p className="text-xs sm:text-sm font-sans text-[#687477] max-w-md italic">
+          <p className="text-xs sm:text-sm font-sans text-[#3F4B4E] max-w-md italic">
             "Dạy Sử bằng trái tim người lính, truyền lửa bằng niềm tự hào của một người con đất Việt."
           </p>
         </div>
@@ -58,7 +58,7 @@ export const TeacherProfileSection: React.FC = () => {
                   className="w-full h-full object-cover object-center contrast-105 hover:scale-102 transition-transform duration-700"
                 />
               </div>
-              <div className="pt-1 flex items-center justify-between text-xs font-mono text-[#687477]">
+              <div className="pt-1 flex items-center justify-between text-xs font-mono text-[#3F4B4E]">
                 <span>Ảnh tư liệu sư phạm</span>
                 <span className="font-bold text-[#9C3B32]">Niên khóa 2025 - 2026</span>
               </div>
@@ -90,7 +90,7 @@ export const TeacherProfileSection: React.FC = () => {
                 <div className="flex items-center gap-2 min-w-0">
                   <Phone className="w-4 h-4 text-[#C69A47] shrink-0" />
                   <span className="text-[#0A1418] font-bold">{TEACHER_DATA.phone}</span>
-                  <span className="text-[11px] text-[#687477]">(Zalo)</span>
+                  <span className="text-xs text-[#3F4B4E]">(Zalo)</span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
@@ -137,7 +137,7 @@ export const TeacherProfileSection: React.FC = () => {
             </div>
 
             {/* Bio text */}
-            <p className="font-sans text-sm sm:text-base text-[#687477] leading-relaxed">
+            <p className="font-sans text-sm sm:text-base text-[#3F4B4E] leading-relaxed">
               {TEACHER_DATA.bio}
             </p>
 

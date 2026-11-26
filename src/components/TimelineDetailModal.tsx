@@ -82,6 +82,28 @@ export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
             </p>
           </div>
 
+          {/* Quick 3-Point Summary with Explicit Source */}
+          <div className="p-5 rounded-none bg-[#FAF8F1] border border-[#0A1418]/15 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-playfair font-bold text-base text-[#0A1418]">
+                Tóm tắt nhanh (3 ý cốt lõi)
+              </h3>
+              <span className="px-2.5 py-0.5 bg-[#0A1418] text-[#FAF8F1] text-xs font-mono font-semibold">
+                Chuẩn SGK GDPT 2018 · {event.textbookRef}
+              </span>
+            </div>
+            <ul className="space-y-1.5 text-sm text-[#0A1418] font-sans">
+              {event.quickSummary.map((point, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span className="font-mono text-xs font-bold text-[#9C3B32] shrink-0 mt-0.5">
+                    0{idx + 1}.
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Archival Media: Standout Photo with Soft Vignette (Crisp Square Edge) */}
           <div className="rounded-none overflow-hidden image-standout bg-[#F3EFE5] group border border-[#0A1418]/20">
             <div className="relative aspect-21/9 w-full bg-stone-900 overflow-hidden">
@@ -90,11 +112,11 @@ export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
                 alt={event.title}
                 className="w-full h-full object-cover filter contrast-105 group-hover:scale-102 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-3 left-4 right-4 text-xs text-white font-sans italic flex items-center justify-between">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 left-4 right-4 text-xs text-white font-sans italic flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <span className="drop-shadow">{event.imageCaption}</span>
-                <span className="shrink-0 text-[10px] font-mono font-bold text-[#E5C985] uppercase bg-black/40 px-2 py-0.5 rounded-none">
-                  [ẢNH GỐC]
+                <span className="shrink-0 text-xs font-mono font-semibold text-[#E5C985] bg-black/65 px-2.5 py-0.5 rounded-none not-italic">
+                  Nguồn: {event.imageSource}
                 </span>
               </div>
             </div>
@@ -106,10 +128,15 @@ export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
             {/* Column 1: Context & Key Points */}
             <div className="space-y-6">
               <div className="border-l-2 border-[#0A1418]/30 pl-4 space-y-2">
-                <h3 className="font-playfair font-bold text-base text-[#0A1418] flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#9C3B32]" />
-                  <span>Bối Cảnh Lịch Sử</span>
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-playfair font-bold text-base text-[#0A1418] flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-[#9C3B32]" />
+                    <span>Bối Cảnh Lịch Sử</span>
+                  </h3>
+                  <span className="text-xs font-mono font-semibold text-[#3F4B4E]">
+                    [Chuẩn SGK GDPT 2018]
+                  </span>
+                </div>
                 <p className="text-sm text-[#0A1418]/90 leading-relaxed font-sans">
                   {event.context}
                 </p>
@@ -136,10 +163,15 @@ export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
             {/* Column 2: Significance & Exam Tips */}
             <div className="space-y-6">
               <div className="border-l-2 border-[#0A1418]/30 pl-4 space-y-2">
-                <h3 className="font-playfair font-bold text-base text-[#9C3B32] flex items-center gap-2">
-                  <Lightbulb className="w-4 h-4 text-[#9C3B32]" />
-                  <span>Ý Nghĩa Lịch Sử To Lớn</span>
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-playfair font-bold text-base text-[#9C3B32] flex items-center gap-2">
+                    <Lightbulb className="w-4 h-4 text-[#9C3B32]" />
+                    <span>Ý Nghĩa Lịch Sử To Lớn</span>
+                  </h3>
+                  <span className="text-xs font-mono font-semibold text-[#3F4B4E]">
+                    [Chuẩn SGK GDPT 2018]
+                  </span>
+                </div>
                 <p className="text-sm text-[#0A1418]/90 leading-relaxed font-sans">
                   {event.significance}
                 </p>
@@ -147,8 +179,8 @@ export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
 
               {/* Crucial Exam Tips */}
               <div className="border-l-3 border-[#9C3B32] bg-[#9C3B32]/5 p-4 space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#9C3B32]">
-                  <span>★ TRỌNG TÂM THI TỐT NGHIỆP THPT (TỪ KHÓA ĂN ĐIỂM)</span>
+                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#9C3B32]">
+                  <span>[Tư liệu mở rộng & Ôn thi] Trọng tâm thi Tốt nghiệp THPT</span>
                 </div>
                 <p className="text-sm text-[#0A1418] font-medium leading-relaxed font-sans">
                   {event.examTips}
@@ -157,7 +189,7 @@ export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
 
               {/* Key Figures */}
               <div className="border-l-2 border-[#0A1418]/30 pl-4 space-y-2">
-                <h4 className="text-xs font-mono font-bold uppercase text-[#687477] flex items-center gap-1.5">
+                <h4 className="text-xs font-mono font-bold uppercase text-[#3F4B4E] flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-[#486D5D]" />
                   <span>Nhân Vật Lịch Sử Gắn Liền:</span>
                 </h4>
