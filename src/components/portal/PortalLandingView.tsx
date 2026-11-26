@@ -8,6 +8,7 @@ import type { TimelineEvent } from '../../data/historyData';
 import { useCinematicScroll } from '../../utils/useCinematicScroll';
 
 interface PortalLandingViewProps {
+  isRevealed?: boolean;
   onGoToGrade: (grade: '10' | '11' | '12') => void;
   onGoToLearning: () => void;
   onSelectTimelineEvent: (event: TimelineEvent) => void;
@@ -16,14 +17,15 @@ interface PortalLandingViewProps {
 }
 
 export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
+  isRevealed = true,
   onGoToGrade,
   onGoToLearning,
   onSelectTimelineEvent,
   onGoToQuizByTopic,
   onGoToDownloadByTopic,
 }) => {
-  // Activate cinematic scroll animations, parallax & counter reveals
-  useCinematicScroll();
+  // Activate cinematic scroll animations, parallax & counter reveals when portal curtain reveals
+  useCinematicScroll(isRevealed);
 
   const scrollToTimeline = () => {
     const el = document.getElementById('timeline-section');
@@ -64,7 +66,7 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
         <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F1] via-[#FAF8F1]/92 to-[#FAF8F1]/35 lg:via-[#FAF8F1]/88 lg:to-transparent pointer-events-none" />
         
         {/* Large artistic watermark in background */}
-        <div className="absolute right-6 -bottom-6 font-mono text-8xl sm:text-9xl font-black text-[#9C3B32]/5 select-none pointer-events-none tracking-tighter">
+        <div className="hero-watermark will-change-transform absolute right-6 -bottom-6 font-mono text-8xl sm:text-9xl font-black text-[#9C3B32]/5 select-none pointer-events-none tracking-tighter">
           1945
         </div>
 
@@ -75,7 +77,7 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
             <div className="lg:col-span-7 space-y-6">
               
               {/* Metadata Badges */}
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="hero-stagger-item flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0A1418] text-[#E5C985] text-xs font-mono font-bold uppercase tracking-wider">
                   <Flame className="w-3.5 h-3.5 text-[#9C3B32]" />
                   <span>NHẬT BÁO SỬ HỌC VIỆT NAM</span>
@@ -87,19 +89,19 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
 
               {/* Monumental Unified Title */}
               <div>
-                <h1 className="text-4xl sm:text-6xl xl:text-7xl font-black text-[#0A1418] tracking-tight leading-[1.05] uppercase">
+                <h1 className="hero-masked-title text-4xl sm:text-6xl xl:text-7xl font-black text-[#0A1418] tracking-tight leading-[1.05] uppercase">
                   ĐAM MÊ LỊCH SỬ
                 </h1>
-                <p className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#9C3B32] tracking-tight mt-2.5 leading-snug">
+                <p className="hero-stagger-item text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#9C3B32] tracking-tight mt-2.5 leading-snug">
                   Khắc Ghi Sử Việt · Vững Vàng Điểm 10 THPT Quốc Gia
                 </p>
-                <p className="text-sm sm:text-base text-[#0A1418]/80 leading-relaxed font-normal max-w-2xl mt-3">
+                <p className="hero-stagger-item text-sm sm:text-base text-[#0A1418]/80 leading-relaxed font-normal max-w-2xl mt-3">
                   Cổng thông tin số hóa bài giảng, tư liệu kháng chiến và hệ thống luyện đề chuẩn ma trận Bộ GD&ĐT bám sát chương trình Giáo dục Phổ thông mới cho học sinh Khối 10, 11 và 12.
                 </p>
               </div>
 
               {/* Cardless Open Editorial Gateways (Bộ 3 Khối Lớp Mở Hoàn Toàn, Không Hộp Card, Không Bo Góc) */}
-              <div className="space-y-3 pt-2">
+              <div className="hero-stagger-item space-y-3 pt-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-mono font-bold text-[#0A1418] uppercase tracking-wider">
                     CHỌN KHỐI HỌC TẬP ĐỂ VÀO BÀI GIẢNG & ĐỀ THI:
@@ -173,7 +175,7 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
               </div>
 
               {/* Action Buttons Group (Mềm mại, hài hòa với nút pill & text link) */}
-              <div className="pt-3 flex flex-wrap items-center gap-4">
+              <div className="hero-stagger-item pt-3 flex flex-wrap items-center gap-4">
                 <button
                   onClick={onGoToLearning}
                   className="px-7 py-3.5 rounded-full bg-[#9C3B32] hover:bg-[#7A2820] text-white font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-pointer flex items-center gap-2.5 active:scale-98"
@@ -195,7 +197,7 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
             </div>
 
             {/* Right 5 Columns: Archival Plate & 4 Open Key Stats */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="hero-stagger-item lg:col-span-5 space-y-6">
               
               {/* Archival Documentary Photo (Bo góc mềm mại, tự nhiên) */}
               <div className="space-y-2.5 text-left">

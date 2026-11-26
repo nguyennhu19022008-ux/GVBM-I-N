@@ -191,26 +191,30 @@ export const CinematicFilmstripReel: React.FC<CinematicFilmstripReelProps> = ({ 
         {/* Top 35mm Sprocket Perforations Track */}
         <div className="w-full h-3 filmstrip-sprockets opacity-40 mb-2 pointer-events-none" />
 
+        {/* Subtle Archival Edge Vignette Fade on Desktop */}
+        <div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#071216] to-transparent z-20" />
+        <div className="hidden md:block pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#071216] to-transparent z-20" />
+
         {/* Scrollable Marquee Window */}
         <div
           ref={scrollContainerRef}
           className="w-full overflow-x-auto no-scrollbar scroll-smooth"
         >
           <div
-            className={`animate-filmstrip flex gap-6 px-4 ${!isPlaying ? 'is-paused' : ''}`}
+            className={`group/reel animate-filmstrip flex gap-6 px-4 ${!isPlaying ? 'is-paused' : ''}`}
           >
             {duplicatedFrames.map((frame, index) => (
               <div
                 key={`${frame.id}-${index}`}
                 onClick={() => handleFrameClick(frame)}
-                className="group relative w-72 sm:w-80 shrink-0 cursor-pointer rounded-2xl overflow-hidden bg-[#0A1418]/90 border border-[#E5C985]/15 hover:border-[#E5C985]/60 transition-all duration-300 text-left shadow-lg hover:-translate-y-1"
+                className="group relative w-72 sm:w-80 shrink-0 cursor-pointer rounded-2xl overflow-hidden bg-[#0A1418]/90 border border-[#E5C985]/15 hover:border-[#E5C985]/70 transition-all duration-300 text-left shadow-lg md:hover:-translate-y-1.5 md:group-hover/reel:[&:not(:hover)]:opacity-70"
               >
                 {/* Photo Viewport */}
                 <div className="relative aspect-16/10 w-full overflow-hidden bg-stone-950">
                   <img
                     src={frame.imageUrl}
                     alt={frame.title}
-                    className="w-full h-full object-cover grayscale-25 contrast-110 group-hover:grayscale-0 group-hover:scale-104 transition-all duration-500"
+                    className="w-full h-full object-cover grayscale-25 contrast-110 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
                     loading="lazy"
                   />
                   

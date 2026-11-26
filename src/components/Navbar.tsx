@@ -19,29 +19,40 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   useEffect(() => {
     let ticking = false;
+    const updateProgress = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100)));
+      } else {
+        setScrollProgress(0);
+      }
+    };
+
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-          if (totalHeight > 0) {
-            setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / totalHeight) * 100)));
-          }
+          updateProgress();
           ticking = false;
         });
         ticking = true;
       }
     };
 
+    updateProgress();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, [currentView]);
 
   return (
     <header className="sticky top-0 z-40 bg-[#0A1418]/92 backdrop-blur-md text-white border-b border-[#E5C985]/20 transition-all">
-      {/* Scroll Reading Progress Bar (Thước đo cuộn điện ảnh ánh vàng) */}
-      <div 
-        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#9C3B32] via-[#E5C985] to-[#9C3B32] transition-all duration-75 z-50 pointer-events-none" 
-        style={{ width: `${scrollProgress}%` }} 
+      {/* Scroll Reading Progress Bar (GPU-accelerated scaleX hairline) */}
+      <div
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#9C3B32] origin-left will-change-transform z-50 pointer-events-none"
+        style={{ transform: `scaleX(${scrollProgress / 100})` }}
       />
 
       <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 h-16 flex items-center justify-between">
@@ -70,10 +81,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Tab 1: Cổng Kết Nối */}
           <button
             onClick={() => onChangeView('portal')}
-            className={`h-16 px-1 text-xs font-mono tracking-wider uppercase transition-all flex items-center gap-2 cursor-pointer relative ${
+            className={`h-16 px-1 text-xs font-mono tracking-wider uppercase transition-colors flex items-center gap-2 cursor-pointer relative after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
               currentView === 'portal'
-                ? 'text-[#E5C985] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#E5C985]'
-                : 'text-white/70 hover:text-white font-medium after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-transparent hover:after:bg-white/30'
+                ? 'text-[#E5C985] font-bold after:bg-[#E5C985] after:scale-x-100'
+                : 'text-white/70 hover:text-white font-medium after:bg-white/40 after:scale-x-0 hover:after:scale-x-100'
             }`}
           >
             <Newspaper className="w-3.5 h-3.5 text-[#E5C985]" />
@@ -83,10 +94,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Tab 2: Giảng Đường */}
           <button
             onClick={() => onChangeView('learning')}
-            className={`h-16 px-1 text-xs font-mono tracking-wider uppercase transition-all flex items-center gap-2 cursor-pointer relative ${
+            className={`h-16 px-1 text-xs font-mono tracking-wider uppercase transition-colors flex items-center gap-2 cursor-pointer relative after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
               currentView === 'learning'
-                ? 'text-[#E5C985] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#E5C985]'
-                : 'text-white/75 hover:text-white font-medium after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-transparent hover:after:bg-white/30'
+                ? 'text-[#E5C985] font-bold after:bg-[#E5C985] after:scale-x-100'
+                : 'text-white/75 hover:text-white font-medium after:bg-white/40 after:scale-x-0 hover:after:scale-x-100'
             }`}
           >
             <GraduationCap className="w-3.5 h-3.5 text-[#E5C985]" />
@@ -96,10 +107,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Tab 3: Khu Vực Quản Trị */}
           <button
             onClick={() => onChangeView('admin')}
-            className={`h-16 px-1 text-xs font-mono tracking-wider uppercase transition-all flex items-center gap-2 cursor-pointer relative ${
+            className={`h-16 px-1 text-xs font-mono tracking-wider uppercase transition-colors flex items-center gap-2 cursor-pointer relative after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
               currentView === 'admin'
-                ? 'text-[#E5C985] font-bold after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#E5C985]'
-                : 'text-white/75 hover:text-white font-medium after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-transparent hover:after:bg-white/30'
+                ? 'text-[#E5C985] font-bold after:bg-[#E5C985] after:scale-x-100'
+                : 'text-white/75 hover:text-white font-medium after:bg-white/40 after:scale-x-0 hover:after:scale-x-100'
             }`}
           >
             <Shield className="w-3.5 h-3.5 text-[#E5C985]" />

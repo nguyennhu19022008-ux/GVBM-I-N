@@ -104,10 +104,10 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
                 <button
                   key={item.id}
                   onClick={() => setActiveEventId(item.id)}
-                  className={`pb-2.5 text-xs sm:text-sm font-mono transition-all whitespace-nowrap cursor-pointer border-b-2 ${
+                  className={`relative pb-2.5 text-xs sm:text-sm font-mono transition-colors whitespace-nowrap cursor-pointer after:content-[""] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:origin-center after:transition-transform after:duration-300 ${
                     isActive
-                      ? 'border-[#9C3B32] text-[#9C3B32] font-black'
-                      : 'border-transparent text-[#3F4B4E] hover:text-[#0A1418] font-semibold'
+                      ? 'text-[#9C3B32] font-black after:bg-[#9C3B32] after:scale-x-100'
+                      : 'text-[#3F4B4E] hover:text-[#0A1418] font-semibold after:bg-[#0A1418]/30 after:scale-x-0 hover:after:scale-x-60'
                   }`}
                 >
                   {item.year}
@@ -208,7 +208,11 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
 
             {/* Right 8 Columns: Clean High-Contrast Broadsheet Reading Desk */}
             {activeEvent && (
-              <div key={`desk-${activeEvent.id}`} className="lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-white border border-[#0A1418]/10 shadow-xs space-y-6 text-left relative animate-fadeSlideUp">
+              <div key={`desk-${activeEvent.id}`} className="lg:col-span-8 p-6 sm:p-8 rounded-3xl bg-white border border-[#0A1418]/10 shadow-xs space-y-6 text-left relative overflow-hidden animate-fadeSlideUp">
+                {/* Subtle Archival Year Watermark on Active Change */}
+                <div className="hidden sm:block pointer-events-none select-none absolute top-4 right-8 font-mono text-7xl lg:text-8xl font-black text-[#0A1418]/[0.04] tracking-tighter leading-none">
+                  {activeEvent.year}
+                </div>
                 
                 {/* Desk Header Strip */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#0A1418]/10">
@@ -250,7 +254,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
                     <img
                       src={activeEvent.imageUrl}
                       alt={activeEvent.title}
-                      className="w-full h-full object-cover grayscale contrast-110 hover:scale-102 transition-transform duration-500"
+                      className="animate-editorialPhoto w-full h-full object-cover grayscale contrast-110 hover:scale-103 transition-transform duration-700"
                     />
                     <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs font-mono">
                       <span className="italic font-sans text-xs text-white/95 drop-shadow">{activeEvent.imageCaption}</span>

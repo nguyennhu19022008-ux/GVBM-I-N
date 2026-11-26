@@ -81,7 +81,7 @@ export const WartimeStoriesSection: React.FC = () => {
               <img
                 src={currentStory.imageUrl}
                 alt={currentStory.title}
-                className="w-full aspect-16/10 object-cover contrast-110 brightness-95 group-hover:scale-102 transition-transform duration-700"
+                className="animate-editorialPhoto w-full aspect-16/10 object-cover contrast-110 brightness-95 group-hover:scale-103 transition-transform duration-700"
               />
               <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0A1418]/85 backdrop-blur-xs text-[#E5C985] font-mono text-xs font-bold tracking-wider">
                 Năm {currentStory.year} • {currentStory.period}
@@ -188,16 +188,21 @@ export const WartimeStoriesSection: React.FC = () => {
                     }
                   }}
                 >
-                  <div className={`relative aspect-16/9 rounded-xl overflow-hidden bg-stone-900 ${isActive ? 'ring-2 ring-[#E5C985]' : ''}`}>
+                  <div className={`relative aspect-16/9 rounded-xl overflow-hidden bg-stone-900 transition-shadow duration-300 ${isActive ? 'ring-2 ring-[#E5C985] shadow-lg' : 'ring-1 ring-white/10 group-hover:ring-white/30'}`}>
                     <img
                       src={story.imageUrl}
                       alt={story.title}
-                      className={`w-full h-full object-cover transition-all duration-500 ${isActive ? 'contrast-115 scale-102' : 'contrast-95 opacity-85 group-hover:opacity-100 group-hover:scale-102'}`}
+                      className={`w-full h-full object-cover transition-all duration-500 ${isActive ? 'contrast-115 scale-102' : 'contrast-95 opacity-80 group-hover:opacity-100 group-hover:scale-103'}`}
                     />
                   </div>
-                  <h5 className={`font-playfair text-sm sm:text-base font-bold leading-snug line-clamp-2 ${isActive ? 'text-[#E5C985]' : 'text-white group-hover:text-[#E5C985]'}`}>
-                    {story.title}
-                  </h5>
+                  <div className="space-y-1.5">
+                    <div className="h-[2px] w-full bg-white/10 overflow-hidden rounded-full">
+                      <div className={`h-full bg-[#E5C985] origin-left transition-transform duration-500 ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-40'}`} />
+                    </div>
+                    <h5 className={`font-playfair text-sm sm:text-base font-bold leading-snug line-clamp-2 transition-colors ${isActive ? 'text-[#E5C985]' : 'text-white group-hover:text-[#E5C985]'}`}>
+                      {story.title}
+                    </h5>
+                  </div>
                 </div>
               );
             })}
@@ -228,21 +233,24 @@ export const WartimeStoriesSection: React.FC = () => {
               <div
                 key={leader.id}
                 onClick={() => setSelectedLeader(leader)}
-                className="leader-card-stagger group cursor-pointer text-left space-y-3 transition-transform hover:-translate-y-0.5"
+                className="leader-card-stagger group cursor-pointer text-left space-y-3 transition-transform duration-300 md:hover:-translate-y-1 active:scale-[0.99]"
               >
                 {/* Soft Portrait Frame */}
                 <div className="overflow-hidden rounded-2xl bg-stone-900 shadow-md aspect-4/5">
                   <img
                     src={leader.imageUrl}
                     alt={leader.name}
-                    className="w-full h-full object-cover object-top contrast-110 group-hover:scale-102 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top grayscale-15 contrast-110 group-hover:grayscale-0 group-hover:scale-104 transition-all duration-700"
                   />
                 </div>
 
-                {/* Display only leader name below portrait */}
-                <h4 className="font-playfair text-lg sm:text-xl font-bold text-white group-hover:text-[#E5C985] transition-colors leading-snug pt-0.5">
-                  {leader.name}
-                </h4>
+                {/* Display only leader name below portrait with crisp sweeping underline */}
+                <div className="pt-0.5 space-y-1.5">
+                  <h4 className="font-playfair text-lg sm:text-xl font-bold text-white group-hover:text-[#E5C985] transition-colors leading-snug">
+                    {leader.name}
+                  </h4>
+                  <div className="h-[2px] w-12 bg-[#E5C985] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out" />
+                </div>
               </div>
             ))}
           </div>

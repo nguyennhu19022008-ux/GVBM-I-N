@@ -3,10 +3,10 @@ import type { StudentFeedback } from '../data/feedbackData';
 
 export const SUPABASE_URL =
   (import.meta.env.VITE_SUPABASE_URL as string | undefined) ||
-  'https://jqzqehokvyjxnwnzklrp.supabase.co';
+  'https://bxvooetmvqlhhpsirqam.supabase.co';
 export const SUPABASE_ANON_KEY =
   (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ||
-  'sb_publishable_N7-tSDbiw1e0V5nBc1IzXQ_NiaLhzsm';
+  'sb_publishable_1m-SeEJJxqUPHz1UI77hRw_Vf8PUtIM';
 
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 

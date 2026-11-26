@@ -255,13 +255,22 @@ export const QuizModal: React.FC<QuizModalProps> = ({ exam, onClose }) => {
         </div>
 
         {/* User bar */}
-        <div className="bg-[#F3EFE5] px-5 sm:px-8 py-2.5 border-b border-[#0A1418]/15 flex items-center justify-between text-xs font-mono text-[#0A1418]">
+        <div className="bg-[#F3EFE5] px-5 sm:px-8 py-2.5 border-b border-[#0A1418]/15 flex items-center justify-between text-xs font-mono text-[#0A1418] relative">
           <div>
             Thí sinh: <strong>Học sinh Khối {exam.gradeLevel}</strong>
           </div>
           <div>
             Tiến độ hoàn thành: <strong className="text-[#9C3B32] text-sm">{answeredCount}/{exam.questions.length}</strong> câu
           </div>
+          {/* Quiz Completion Progress Hairline */}
+          {!isSubmitted && (
+            <div
+              className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#9C3B32] origin-left transition-transform duration-300 ease-out"
+              style={{
+                transform: `scaleX(${exam.questions.length > 0 ? answeredCount / exam.questions.length : 0})`,
+              }}
+            />
+          )}
         </div>
 
         {/* Screen Reader Live Status Announcer */}
@@ -340,7 +349,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({ exam, onClose }) => {
               </div>
 
               {/* Question & Interactive Options Reading Zone */}
-              <div className="order-1 lg:order-2 lg:col-span-8 space-y-6">
+              <div key={currentQuestion.id} className="order-1 lg:order-2 lg:col-span-8 space-y-6 animate-questionSlide">
                 
                 {/* Question Box */}
                 <div className="p-6 sm:p-7 bg-white border border-[#0A1418]/15 shadow-xs space-y-4">
@@ -395,7 +404,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({ exam, onClose }) => {
                           <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                             <button
                               onClick={() => handleSelectStatement(currentQuestion.id, st.id, true)}
-                              className={`px-4 py-2 text-xs font-mono font-bold transition-all cursor-pointer border ${
+                              className={`px-4 py-2 text-xs font-mono font-bold transition-all cursor-pointer border active:scale-95 ${
                                 userVal === true
                                   ? 'bg-[#1B4931] text-white border-[#1B4931] shadow-xs'
                                   : 'bg-transparent text-[#1B4931] border-[#1B4931]/40 hover:bg-[#1B4931]/10'
@@ -405,7 +414,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({ exam, onClose }) => {
                             </button>
                             <button
                               onClick={() => handleSelectStatement(currentQuestion.id, st.id, false)}
-                              className={`px-4 py-2 text-xs font-mono font-bold transition-all cursor-pointer border ${
+                              className={`px-4 py-2 text-xs font-mono font-bold transition-all cursor-pointer border active:scale-95 ${
                                 userVal === false
                                   ? 'bg-[#9C3B32] text-white border-[#9C3B32] shadow-xs'
                                   : 'bg-transparent text-[#9C3B32] border-[#9C3B32]/40 hover:bg-[#9C3B32]/10'
@@ -427,7 +436,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({ exam, onClose }) => {
                         <div
                           key={optIdx}
                           onClick={() => handleSelectSingleOption(currentQuestion.id, optIdx)}
-                          className={`p-4 sm:p-5 border-2 transition-all cursor-pointer flex items-start gap-4 select-none ${
+                          className={`p-4 sm:p-5 border-2 transition-all cursor-pointer flex items-start gap-4 select-none active:scale-[0.995] ${
                             isSelected
                               ? 'bg-[#F3EFE5] border-[#9C3B32] text-[#0A1418] shadow-sm font-semibold'
                               : 'bg-white border-[#0A1418]/15 hover:border-[#0A1418] text-[#0A1418] hover:bg-[#FAF8F1]'

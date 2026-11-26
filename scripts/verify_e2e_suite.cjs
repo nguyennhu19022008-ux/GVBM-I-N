@@ -256,7 +256,7 @@ function runTier1() {
     const content = fs.readFileSync(supabaseServicePath, 'utf8');
 
     // Contract checks
-    assert.ok(content.includes('https://jqzqehokvyjxnwnzklrp.supabase.co'), 'Must point to authorized Supabase Cloud URL');
+    assert.ok(content.includes('https://bxvooetmvqlhhpsirqam.supabase.co'), 'Must point to authorized Supabase Cloud URL');
     assert.ok(content.includes('sb_publishable_'), 'Must use Supabase publishable key');
     assert.ok(content.includes('curriculum_resources'), 'Must manage curriculum_resources endpoint');
     assert.ok(content.includes('student_feedback'), 'Must manage student_feedback endpoint');

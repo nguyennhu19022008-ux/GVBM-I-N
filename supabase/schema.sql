@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS public.curriculum_resources (
   format TEXT NOT NULL CHECK (format IN ('DOCX', 'PDF', 'PPTX', 'QUIZ')),
   file_size TEXT NOT NULL,
   downloads_count INTEGER DEFAULT 0,
-  author TEXT NOT NULL DEFAULT 'Thầy Nguyễn Vương Gia',
+  author TEXT NOT NULL DEFAULT 'GVBM Bùi Thị Điền',
   created_at TEXT NOT NULL,
   has_answer_key BOOLEAN DEFAULT true,
   highlights JSONB DEFAULT '[]'::jsonb,

@@ -280,7 +280,7 @@ Chúc các em học sinh Khối ${res.grade} ôn tập hiệu quả và đạt �
         />
 
         {/* Main Content Area */}
-        <div className="pt-2 space-y-10">
+        <div key={`${activeGrade}-${activeCategory}`} className="pt-2 space-y-10 animate-fadeSlideUp">
           {(activeCategory === 'homework' ||
             (activeCategory === 'all' && filteredResources.some((r) => r.category === 'homework'))) && (
             <HomeworkSection

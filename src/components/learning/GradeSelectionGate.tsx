@@ -106,7 +106,7 @@ export const GradeSelectionGate: React.FC<GradeSelectionGateProps> = ({
                     onSelectGrade(item.grade);
                   }
                 }}
-                className="group rounded-3xl bg-white/80 backdrop-blur-xs border border-[#0A1418]/10 hover:border-[#9C3B32]/35 shadow-xs hover:shadow-lg transition-all duration-300 p-7 sm:p-8 flex flex-col justify-between gap-6 cursor-pointer text-left hover:-translate-y-1"
+                className="group rounded-3xl bg-white/80 backdrop-blur-xs border border-[#0A1418]/10 hover:border-[#9C3B32]/35 shadow-xs hover:shadow-lg transition-all duration-300 p-7 sm:p-8 flex flex-col justify-between gap-6 cursor-pointer text-left md:hover:-translate-y-1 active:scale-[0.99]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono">
@@ -162,7 +162,7 @@ export const GradeSelectionGate: React.FC<GradeSelectionGateProps> = ({
                       style={{ backgroundColor: item.accentColor }}
                     >
                       <span>Vào Khối {item.grade}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-300" />
                     </span>
                   </div>
                 </div>
