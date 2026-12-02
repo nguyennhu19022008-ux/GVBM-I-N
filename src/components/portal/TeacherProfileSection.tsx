@@ -55,7 +55,7 @@ export const TeacherProfileSection: React.FC = () => {
                 <img
                   src={TEACHER_DATA.avatarUrl}
                   alt={TEACHER_DATA.name}
-                  className="w-full h-full object-cover object-center contrast-105 hover:scale-102 transition-transform duration-700"
+                  className="w-full h-full object-cover object-top contrast-105 hover:scale-102 transition-transform duration-700"
                 />
               </div>
               <div className="pt-1 flex items-center justify-between text-xs font-mono text-[#3F4B4E]">

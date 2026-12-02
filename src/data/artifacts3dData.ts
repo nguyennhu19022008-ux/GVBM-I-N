@@ -15,6 +15,7 @@ export interface ArtifactAnnotation {
 export interface HistoricalArtifact3D {
   id: string;
   uid: string;
+  viewerType?: 'sketchfab' | 'threejs-ak47';
   title: string;
   subtitle: string;
   gradeLabel: 'Khối 10' | 'Khối 11–12' | 'Khối 12';
@@ -140,15 +141,16 @@ export const ARTIFACTS_3D: HistoricalArtifact3D[] = [
   {
     id: 'sung-truong-ak-47',
     uid: '384565b1779c450b90397232163e4e6d',
-    title: 'Súng Trường Tiến Công AK-47',
-    subtitle: 'Trang bị bộ binh chủ lực thời kỳ kháng chiến chống Mỹ',
+    viewerType: 'threejs-ak47',
+    title: 'Súng Trường Tiến Công AK-47 (Mức 2 · Tách Bộ Phận)',
+    subtitle: 'Trang bị bộ binh chủ lực · Hỗ trợ Hotspot 3D & Tách rời chi tiết',
     gradeLabel: 'Khối 12',
     periodLabel: 'Kháng chiến chống Mỹ (1954–1975)',
     description:
       'Súng trường tiến công bền bỉ, dễ bảo dưỡng trong môi trường rừng núi nhiệt đới ẩm gió mùa trên chiến trường miền Nam.',
     historicalFact:
       'Gắn liền với hình ảnh người chiến sĩ Giải phóng quân vượt Trường Sơn và tiến vào giải phóng miền Nam mùa Xuân 1975.',
-    author: 'Lokeig',
+    author: 'Tự chủ Three.js (Đam Mê Lịch Sử)',
     sketchfabUrl: 'https://sketchfab.com/3d-models/none-384565b1779c450b90397232163e4e6d',
     embedUrl: 'https://sketchfab.com/models/384565b1779c450b90397232163e4e6d/embed',
     previewImage: '/images/giai-phong-1975.jpg',
@@ -167,9 +169,15 @@ export const ARTIFACTS_3D: HistoricalArtifact3D[] = [
       },
       {
         id: 'selector',
-        label: '3. Cần chọn chế độ bắn',
-        detail: 'Cho phép chuyển linh hoạt giữa khóa an toàn, bắn liên thanh và bắn phát một tùy tình huống tác chiến.',
+        label: '3. Hộp khóa nòng & cần chọn bắn',
+        detail: 'Thân thép dập chịu lực kết hợp cần gạt chuyển linh hoạt giữa khóa an toàn, bắn liên thanh và bắn phát một.',
         cameraPreset: { yawDeg: 85, pitchDeg: 10, zoomFactor: 0.46 },
+      },
+      {
+        id: 'wood-stock',
+        label: '4. Báng súng & ốp lót tay gỗ',
+        detail: 'Chi tiết gỗ ép nhiều lớp giúp giảm giật khi bắn liên thanh, cách nhiệt cho tay cầm và bền bỉ theo năm tháng.',
+        cameraPreset: { yawDeg: -115, pitchDeg: 14, zoomFactor: 0.65 },
       },
     ],
   },

@@ -26,7 +26,7 @@ export const TEACHER_DATA: TeacherProfile = {
   email: "buithidien491982@gmail.com",
   phone: "0985646348",
   zalo: "https://zalo.me/0985646348",
-  avatarUrl: "/images/thay-giao-nguyen-vuong-gia.jpg",
+  avatarUrl: "/images/co-giao-bui-thi-dien.jpg",
   achievements: [],
   teachingPhilosophy: [
     "Học Sử để hiểu cội nguồn gốc tích, bồi đắp lòng tự hào và trách nhiệm công dân.",
