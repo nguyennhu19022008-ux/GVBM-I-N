@@ -324,71 +324,70 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
       <TeacherProfileSection />
 
       {/* ===================================================================== */}
-      {/* TẦNG 2 (NỀN TỐI ĐỒNG NHẤT #0A1418): DẢI ẢNH + BÁO ẢNH + HIỆN VẬT 3D   */}
+      {/* TẦNG 2 (NỀN TỐI #0A1418): BIÊN NIÊN SỬ → VIDEO/BÀI BÁO → KHÓI LỬA → 3D */}
       {/* ===================================================================== */}
       <div id="gallery-section" className="bg-[#0A1418] text-[#FAF8F1]">
         <CinematicFilmstripReel onSelectEvent={onSelectTimelineEvent} />
+
+        {/* GÓC ĐỌC SỬ, VIDEO TƯ LIỆU & SLIDE (NẰM GIỮA BIÊN NIÊN SỬ & KHÓI LỬA CHIẾN TRANH) */}
+        <div id="media-archive-section" className="w-full bg-[#FAF8F1] text-[#0A1418] border-y border-[#0A1418]/15">
+          <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 py-12 lg:py-16 space-y-6">
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#4A5558]">
+                Tra cứu nhanh tư liệu đa phương tiện:
+              </span>
+              <div className="flex items-center w-full sm:w-auto sm:min-w-[380px]">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-[#4A5558] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={mediaSearchQuery}
+                    onChange={(e) => setMediaSearchQuery(e.target.value)}
+                    placeholder="Tìm video, bài báo lịch sử, slide..."
+                    className="w-full pl-9 pr-8 py-2 bg-white border border-[#0A1418]/25 focus:border-[#9C3B32] text-xs sm:text-sm font-sans text-[#0A1418] outline-none"
+                  />
+                  {mediaSearchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setMediaSearchQuery('')}
+                      aria-label="Xóa từ khóa"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4A5558] hover:text-[#9C3B32] cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-[#0A1418] hover:bg-[#9C3B32] text-[#FAF8F1] text-xs font-mono font-bold uppercase border border-[#0A1418] hover:border-[#9C3B32] transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1.5"
+                >
+                  <Search className="w-3.5 h-3.5" />
+                  <span>Tìm kiếm</span>
+                </button>
+              </div>
+            </form>
+
+            <MediaArchiveSection
+              resources={allMediaCandidates}
+              bookmarkedIds={bookmarkedIds}
+              completedIds={completedIds}
+              onToggleBookmark={handleToggleBookmark}
+              onToggleComplete={handleToggleComplete}
+              onPreview={(res) => setPreviewMedia(res)}
+              onReportIssue={(res) => onGoToDownloadByTopic(res.id)}
+            />
+          </div>
+        </div>
+
         <WartimeStoriesSection />
         <Artifacts3DSection />
       </div>
 
       {/* ===================================================================== */}
-      {/* TẦNG 3A (NỀN SÁNG #FAF8F1): GÓC ĐỌC SỬ, VIDEO TƯ LIỆU & SLIDE         */}
-      {/* ===================================================================== */}
-      <div id="media-archive-section" className="w-full bg-[#FAF8F1] border-b border-[#0A1418]/12">
-        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 py-12 lg:py-16 space-y-6">
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          >
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#4A5558]">
-              Tra cứu nhanh tư liệu đa phương tiện:
-            </span>
-            <div className="flex items-center w-full sm:w-auto sm:min-w-[380px]">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#4A5558] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  value={mediaSearchQuery}
-                  onChange={(e) => setMediaSearchQuery(e.target.value)}
-                  placeholder="Tìm video, bài báo lịch sử, slide..."
-                  className="w-full pl-9 pr-8 py-2 bg-white border border-[#0A1418]/25 focus:border-[#9C3B32] text-xs sm:text-sm font-sans text-[#0A1418] outline-none"
-                />
-                {mediaSearchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setMediaSearchQuery('')}
-                    aria-label="Xóa từ khóa"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4A5558] hover:text-[#9C3B32] cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-              <button
-                type="submit"
-                className="px-4 py-2 bg-[#0A1418] hover:bg-[#9C3B32] text-[#FAF8F1] text-xs font-mono font-bold uppercase border border-[#0A1418] hover:border-[#9C3B32] transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1.5"
-              >
-                <Search className="w-3.5 h-3.5" />
-                <span>Tìm kiếm</span>
-              </button>
-            </div>
-          </form>
-
-          <MediaArchiveSection
-            resources={allMediaCandidates}
-            bookmarkedIds={bookmarkedIds}
-            completedIds={completedIds}
-            onToggleBookmark={handleToggleBookmark}
-            onToggleComplete={handleToggleComplete}
-            onPreview={(res) => setPreviewMedia(res)}
-            onReportIssue={(res) => onGoToDownloadByTopic(res.id)}
-          />
-        </div>
-      </div>
-
-      {/* ===================================================================== */}
-      {/* TẦNG 3B (NỀN SÁNG #FAF8F1): TRỤC THỜI GIAN 3 KHỐI LỚP                  */}
+      {/* TẦNG 3 (NỀN SÁNG #FAF8F1): TRỤC THỜI GIAN 3 KHỐI LỚP                  */}
       {/* ===================================================================== */}
       <TimelineSection
         onSelectEventDetail={onSelectTimelineEvent}
