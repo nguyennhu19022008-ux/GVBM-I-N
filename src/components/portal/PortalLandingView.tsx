@@ -1,15 +1,20 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { GraduationCap, ArrowRight, Flame, Clock } from 'lucide-react';
 import { CinematicFilmstripReel } from './CinematicFilmstripReel';
 import { TeacherProfileSection } from './TeacherProfileSection';
 import { WartimeStoriesSection } from './WartimeStoriesSection';
 import { Artifacts3DSection } from './Artifacts3DSection';
 import { TimelineSection } from '../TimelineSection';
+import { MediaArchiveSection } from '../learning/MediaArchiveSection';
+import { DocumentPreviewModal } from '../learning/DocumentPreviewModal';
 import type { TimelineEvent } from '../../data/historyData';
+import type { CurriculumResource, GradeLevel } from '../../data/curriculumData';
+import { INITIAL_CURRICULUM_RESOURCES, safeStorage } from '../../data/curriculumData';
 import { useCinematicScroll } from '../../utils/useCinematicScroll';
 
 interface PortalLandingViewProps {
   isRevealed?: boolean;
+  customResources?: CurriculumResource[];
   onGoToGrade: (grade: '10' | '11' | '12') => void;
   onGoToLearning: () => void;
   onSelectTimelineEvent: (event: TimelineEvent) => void;
@@ -19,6 +24,7 @@ interface PortalLandingViewProps {
 
 export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
   isRevealed = true,
+  customResources = [],
   onGoToGrade,
   onGoToLearning,
   onSelectTimelineEvent,
@@ -26,6 +32,39 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
   onGoToDownloadByTopic,
 }) => {
   useCinematicScroll(isRevealed);
+
+  const [mediaGradeFilter, setMediaGradeFilter] = useState<GradeLevel | 'all'>('all');
+  const [previewMedia, setPreviewMedia] = useState<CurriculumResource | null>(null);
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() =>
+    safeStorage.get<string[]>('dam_me_lich_su_bookmarks', [])
+  );
+  const [completedIds, setCompletedIds] = useState<string[]>(() =>
+    safeStorage.get<string[]>('dam_me_lich_su_completed_resources', [])
+  );
+
+  const allMediaCandidates = useMemo(() => {
+    const map = new Map<string, CurriculumResource>();
+    INITIAL_CURRICULUM_RESOURCES.forEach((r) => map.set(r.id, r));
+    customResources.forEach((r) => map.set(r.id, r));
+    const list = Array.from(map.values());
+    return mediaGradeFilter === 'all' ? list : list.filter((r) => r.grade === mediaGradeFilter);
+  }, [customResources, mediaGradeFilter]);
+
+  const handleToggleBookmark = (id: string) => {
+    setBookmarkedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      safeStorage.set('dam_me_lich_su_bookmarks', next);
+      return next;
+    });
+  };
+
+  const handleToggleComplete = (id: string) => {
+    setCompletedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      safeStorage.set('dam_me_lich_su_completed_resources', next);
+      return next;
+    });
+  };
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -193,6 +232,12 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
                   >
                     4. Trục thời gian 10–11–12
                   </button>
+                  <button
+                    onClick={() => scrollToSection('media-archive-section')}
+                    className="hover:text-[#9C3B32] transition-colors cursor-pointer underline underline-offset-4 decoration-[#9C3B32]/40 text-[#9C3B32]"
+                  >
+                    5. Video &amp; Bài báo lịch sử
+                  </button>
                 </div>
               </div>
             </div>
@@ -280,12 +325,65 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
       </div>
 
       {/* ===================================================================== */}
-      {/* TẦNG 3 (NỀN SÁNG #FAF8F1): TRỤC THỜI GIAN 3 KHỐI LỚP                  */}
+      {/* TẦNG 3A (NỀN SÁNG #FAF8F1): GÓC ĐỌC SỬ, VIDEO TƯ LIỆU & SLIDE         */}
+      {/* ===================================================================== */}
+      <div id="media-archive-section" className="w-full bg-[#FAF8F1] border-b border-[#0A1418]/12">
+        <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 py-12 lg:py-16 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#4A5558]">
+              Lọc nhanh theo khối lớp:
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {(['all', '10', '11', '12'] as const).map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => setMediaGradeFilter(g)}
+                  className={`px-3.5 py-1.5 text-xs font-mono font-bold uppercase transition-colors cursor-pointer border ${
+                    mediaGradeFilter === g
+                      ? 'bg-[#0A1418] text-[#FAF8F1] border-[#0A1418]'
+                      : 'bg-white text-[#0A1418] border-[#0A1418]/20 hover:border-[#9C3B32]'
+                  }`}
+                >
+                  {g === 'all' ? 'Tất cả khối' : `Khối ${g}`}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <MediaArchiveSection
+            resources={allMediaCandidates}
+            bookmarkedIds={bookmarkedIds}
+            completedIds={completedIds}
+            onToggleBookmark={handleToggleBookmark}
+            onToggleComplete={handleToggleComplete}
+            onPreview={(res) => setPreviewMedia(res)}
+            onReportIssue={(res) => onGoToDownloadByTopic(res.id)}
+          />
+        </div>
+      </div>
+
+      {/* ===================================================================== */}
+      {/* TẦNG 3B (NỀN SÁNG #FAF8F1): TRỤC THỜI GIAN 3 KHỐI LỚP                  */}
       {/* ===================================================================== */}
       <TimelineSection
         onSelectEventDetail={onSelectTimelineEvent}
         onGoToQuiz={onGoToQuizByTopic}
         onGoToDownload={onGoToDownloadByTopic}
+      />
+
+      <DocumentPreviewModal
+        isOpen={!!previewMedia}
+        resource={previewMedia}
+        onClose={() => setPreviewMedia(null)}
+        onDownload={(res) => {
+          if (res.externalUrl) {
+            window.open(res.externalUrl, '_blank', 'noopener,noreferrer');
+          } else {
+            onGoToDownloadByTopic(res.id);
+          }
+        }}
+        onOpenReport={(res) => onGoToDownloadByTopic(res.id)}
       />
     </div>
   );

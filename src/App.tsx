@@ -336,6 +336,7 @@ export function App() {
           {/* VIEW 1: CỔNG KẾT NỐI (LANDING PAGE NHẬT BÁO KÝ ỨC) */}
           {currentView === 'portal' && (
             <PortalLandingView
+              customResources={customResources}
               onGoToGrade={handleGoToGrade}
               onGoToLearning={() => handleNavigateView('learning')}
               onSelectTimelineEvent={(evt) => setSelectedTimelineEvent(evt)}
