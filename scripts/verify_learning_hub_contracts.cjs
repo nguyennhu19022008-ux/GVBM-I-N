@@ -221,4 +221,19 @@ assert(quizUseStateIndex < quizExamCheckIndex, 'QuizModal: useState MUST be decl
 assert(quizUseEffectIndex < quizExamCheckIndex, 'QuizModal: useEffect MUST be declared BEFORE if (!exam) return null;');
 console.log('✓ TEST 9 PASS: Tuân thủ nghiêm ngặt Rules of Hooks (Zero hooks called after early returns).');
 
-console.log('--- TOÀN BỘ 9/9 CONTRACT TEST CASES ĐÃ ĐẠT TIÊU CHUẨN 100% ---');
+// Test Case 10: Media Utilities (YouTube ID extraction) & MediaArchiveSection contract
+const mediaUtilsCode = fs.readFileSync(path.join(srcDir, 'utils', 'mediaUtils.ts'), 'utf8');
+const extractStart = mediaUtilsCode.indexOf('export function extractYouTubeVideoId');
+const extractEnd = mediaUtilsCode.indexOf('export function getYouTubeEmbedUrl');
+let extractFnSrc = mediaUtilsCode.slice(extractStart, extractEnd)
+  .replace('export function extractYouTubeVideoId(rawUrl?: string): string | null', 'function extractYouTubeVideoId(rawUrl)');
+const extractYouTubeVideoId = new Function(extractFnSrc + '; return extractYouTubeVideoId;')();
+
+assert.strictEqual(extractYouTubeVideoId('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+assert.strictEqual(extractYouTubeVideoId('https://youtu.be/dQw4w9WgXcQ?t=12'), 'dQw4w9WgXcQ');
+assert.strictEqual(extractYouTubeVideoId('https://www.youtube.com/shorts/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+assert.strictEqual(extractYouTubeVideoId('https://example.com/bai-bao-lich-su'), null);
+assert(learningHubCode.includes('MediaArchiveSection'), 'LearningHubView must render MediaArchiveSection for article/video/slide');
+console.log('✓ TEST 10 PASS: Bộ tách ID YouTube & tích hợp Góc Đọc Sử/Video hoạt động chuẩn xác.');
+
+console.log('--- TOÀN BỘ 10/10 CONTRACT TEST CASES ĐÃ ĐẠT TIÊU CHUẨN 100% ---');

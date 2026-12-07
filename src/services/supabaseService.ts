@@ -143,6 +143,9 @@ export async function fetchCloudResources(): Promise<CurriculumResource[] | null
       hasAnswerKey: Boolean(row.has_answer_key),
       highlights: (row.highlights as string[]) || [],
       fullContentPreview: (row.full_content_preview as CurriculumResource['fullContentPreview']) || undefined,
+      externalUrl: (row.external_url as string) || undefined,
+      articleBody: (row.article_body as string) || undefined,
+      coverImage: (row.cover_image as string) || undefined,
     }));
   } catch (err) {
     console.warn('Supabase fetchCloudResources failed, using localStorage:', err);
@@ -170,6 +173,9 @@ async function rawInsertCloudResource(resource: CurriculumResource): Promise<boo
       has_answer_key: resource.hasAnswerKey,
       highlights: resource.highlights,
       full_content_preview: resource.fullContentPreview || null,
+      external_url: resource.externalUrl || null,
+      article_body: resource.articleBody || null,
+      cover_image: resource.coverImage || null,
     }),
   });
   return res.ok;
@@ -209,6 +215,9 @@ async function rawUpdateCloudResource(resource: CurriculumResource): Promise<boo
         has_answer_key: resource.hasAnswerKey,
         highlights: resource.highlights,
         full_content_preview: resource.fullContentPreview || null,
+        external_url: resource.externalUrl || null,
+        article_body: resource.articleBody || null,
+        cover_image: resource.coverImage || null,
       }),
     }
   );

@@ -1,5 +1,6 @@
 export type GradeLevel = '10' | '11' | '12';
-export type ResourceCategory = 'homework' | 'exam' | 'slide' | 'quiz';
+export type ResourceCategory = 'homework' | 'exam' | 'slide' | 'quiz' | 'article' | 'video';
+export type ResourceFormat = 'DOCX' | 'PDF' | 'PPTX' | 'QUIZ' | 'VIDEO' | 'ARTICLE' | 'LINK';
 
 export interface KnowledgeMatrixLevel {
   level: 'Nhận biết' | 'Thông hiểu' | 'Vận dụng' | 'Vận dụng cao';
@@ -40,12 +41,15 @@ export interface CurriculumResource {
   period: string;
   periodFacet?: string;
   description: string;
-  format: 'DOCX' | 'PDF' | 'PPTX' | 'QUIZ';
+  format: ResourceFormat;
   fileSize: string;
   downloadsCount: number;
   author: string;
   createdAt: string;
   downloadUrl?: string;
+  externalUrl?: string;
+  articleBody?: string;
+  coverImage?: string;
   questionCount?: number;
   timeLimitMinutes?: number;
   hasAnswerKey: boolean;

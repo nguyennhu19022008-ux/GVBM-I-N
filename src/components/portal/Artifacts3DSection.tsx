@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { ARTIFACTS_3D } from '../../data/artifacts3dData';
 import type { CameraPreset } from '../../data/artifacts3dData';
-import { AK47Interactive3D } from './AK47Interactive3D';
 
 interface SketchfabCameraData {
   position: [number, number, number];
@@ -126,9 +125,9 @@ export const Artifacts3DSection: React.FC = () => {
     api.setCameraLookAt(position, target, 1.05);
   }, []);
 
-  // Initialize Sketchfab Viewer API whenever viewer is active and artifact uses Sketchfab
+  // Initialize Sketchfab Viewer API whenever viewer is active or artifact UID changes
   useEffect(() => {
-    if (!isViewerActive || activeArtifact.viewerType === 'threejs-ak47' || !iframeRef.current) return;
+    if (!isViewerActive || !iframeRef.current) return;
 
     let cancelled = false;
     setIsViewerReady(false);
@@ -285,52 +284,40 @@ export const Artifacts3DSection: React.FC = () => {
           <div className="lg:col-span-8 rounded-3xl bg-[#0D1A1F] border border-white/15 overflow-hidden shadow-xl">
             <div className="relative aspect-16/10 sm:h-[420px] w-full bg-[#050A0C]">
               {isViewerActive ? (
-                activeArtifact.viewerType === 'threejs-ak47' ? (
-                  <AK47Interactive3D
-                    annotations={activeArtifact.annotations}
-                    activeNoteIdx={activeNoteIdx}
-                    onSelectNoteIdx={handleSelectAnnotation}
-                    onClose={() => {
-                      setIsViewerActive(false);
-                      setIsViewerReady(false);
-                    }}
+                <>
+                  <iframe
+                    key={activeArtifact.uid}
+                    ref={iframeRef}
+                    title={activeArtifact.title}
+                    allow="autoplay; fullscreen; xr-spatial-tracking"
+                    allowFullScreen
+                    className="w-full h-full border-0"
                   />
-                ) : (
-                  <>
-                    <iframe
-                      key={activeArtifact.uid}
-                      ref={iframeRef}
-                      title={activeArtifact.title}
-                      allow="autoplay; fullscreen; xr-spatial-tracking"
-                      allowFullScreen
-                      className="w-full h-full border-0"
-                    />
-                    <div className="absolute top-3 right-3 flex items-center gap-2">
-                      {isViewerReady && (
-                        <button
-                          type="button"
-                          onClick={handleResetCamera}
-                          className="px-3 py-1.5 rounded-full bg-[#0A1418]/90 hover:bg-[#13262E] text-[#E5C985] text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer border border-[#E5C985]/35 transition-colors"
-                          title="Đặt lại góc nhìn mặc định"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          <span>Toàn cảnh</span>
-                        </button>
-                      )}
+                  <div className="absolute top-3 right-3 flex items-center gap-2">
+                    {isViewerReady && (
                       <button
                         type="button"
-                        onClick={() => {
-                          setIsViewerActive(false);
-                          setIsViewerReady(false);
-                        }}
-                        className="px-3 py-1.5 rounded-full bg-[#0A1418]/90 hover:bg-[#9C3B32] text-white text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer border border-white/20 transition-colors"
+                        onClick={handleResetCamera}
+                        className="px-3 py-1.5 rounded-full bg-[#0A1418]/90 hover:bg-[#13262E] text-[#E5C985] text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer border border-[#E5C985]/35 transition-colors"
+                        title="Đặt lại góc nhìn mặc định"
                       >
-                        <X className="w-3.5 h-3.5" />
-                        <span>Tắt khung 3D</span>
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Toàn cảnh</span>
                       </button>
-                    </div>
-                  </>
-                )
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsViewerActive(false);
+                        setIsViewerReady(false);
+                      }}
+                      className="px-3 py-1.5 rounded-full bg-[#0A1418]/90 hover:bg-[#9C3B32] text-white text-xs font-mono font-semibold flex items-center gap-1.5 cursor-pointer border border-white/20 transition-colors"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      <span>Tắt khung 3D</span>
+                    </button>
+                  </div>
+                </>
               ) : (
                 <div className="relative w-full h-full group">
                   <img

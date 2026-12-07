@@ -3,10 +3,12 @@ import { Search } from 'lucide-react';
 import type { GradeLevel, ResourceCategory } from '../../data/curriculumData';
 import { PERIOD_FACETS_BY_GRADE } from '../../data/curriculumData';
 
+export type FilterCategoryTab = ResourceCategory | 'all' | 'media';
+
 export interface GradeFilterBarProps {
   activeGrade: GradeLevel;
-  activeCategory: ResourceCategory | 'all';
-  onSelectCategory: (cat: ResourceCategory | 'all') => void;
+  activeCategory: FilterCategoryTab;
+  onSelectCategory: (cat: FilterCategoryTab) => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
   activePeriodFacet: string;
@@ -19,7 +21,7 @@ export interface GradeFilterBarProps {
 }
 
 const CATEGORY_TABS: {
-  id: ResourceCategory | 'all';
+  id: FilterCategoryTab;
   label: string;
   activeText: string;
   hoverText: string;
@@ -28,6 +30,7 @@ const CATEGORY_TABS: {
   { id: 'all', label: 'Tất cả', activeText: 'text-[#0A1418]', hoverText: 'hover:text-[#0A1418]', indicatorColor: '#0A1418' },
   { id: 'homework', label: 'Bài tập tuần', activeText: 'text-[#1B4931]', hoverText: 'hover:text-[#1B4931]', indicatorColor: '#1B4931' },
   { id: 'exam', label: 'Đề thi & Ma trận', activeText: 'text-[#9C3B32]', hoverText: 'hover:text-[#9C3B32]', indicatorColor: '#9C3B32' },
+  { id: 'media', label: 'Bài báo, Video & Slide', activeText: 'text-[#9C3B32]', hoverText: 'hover:text-[#9C3B32]', indicatorColor: '#9C3B32' },
   { id: 'quiz', label: 'Khảo thí Online', activeText: 'text-[#B47818]', hoverText: 'hover:text-[#B47818]', indicatorColor: '#B47818' },
 ];
 
@@ -47,7 +50,7 @@ export const GradeFilterBar: React.FC<GradeFilterBarProps> = ({
 }) => {
   const currentFacets = PERIOD_FACETS_BY_GRADE[activeGrade] || [];
   const tabsRef = useRef<HTMLDivElement>(null);
-  const buttonRefs = useRef<Partial<Record<ResourceCategory | 'all', HTMLButtonElement | null>>>({});
+  const buttonRefs = useRef<Partial<Record<FilterCategoryTab, HTMLButtonElement | null>>>({});
   const [indicator, setIndicator] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
 
   const updateIndicator = useCallback(() => {

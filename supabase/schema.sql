@@ -8,11 +8,11 @@ CREATE TABLE IF NOT EXISTS public.curriculum_resources (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   grade TEXT NOT NULL CHECK (grade IN ('10', '11', '12')),
-  category TEXT NOT NULL CHECK (category IN ('homework', 'exam', 'slide', 'quiz')),
+  category TEXT NOT NULL CHECK (category IN ('homework', 'exam', 'slide', 'quiz', 'article', 'video')),
   period TEXT NOT NULL,
   period_facet TEXT,
   description TEXT NOT NULL,
-  format TEXT NOT NULL CHECK (format IN ('DOCX', 'PDF', 'PPTX', 'QUIZ')),
+  format TEXT NOT NULL CHECK (format IN ('DOCX', 'PDF', 'PPTX', 'QUIZ', 'VIDEO', 'ARTICLE', 'LINK')),
   file_size TEXT NOT NULL,
   downloads_count INTEGER DEFAULT 0,
   author TEXT NOT NULL DEFAULT 'GVBM Bùi Thị Điền',
@@ -20,8 +20,20 @@ CREATE TABLE IF NOT EXISTS public.curriculum_resources (
   has_answer_key BOOLEAN DEFAULT true,
   highlights JSONB DEFAULT '[]'::jsonb,
   full_content_preview JSONB,
+  external_url TEXT,
+  article_body TEXT,
+  cover_image TEXT,
   inserted_at TIMESTAMPTZ DEFAULT now()
 );
+
+-- Migration bổ sung cho bảng đã tồn tại từ trước (Bài báo, Video, Slide)
+ALTER TABLE public.curriculum_resources ADD COLUMN IF NOT EXISTS external_url TEXT;
+ALTER TABLE public.curriculum_resources ADD COLUMN IF NOT EXISTS article_body TEXT;
+ALTER TABLE public.curriculum_resources ADD COLUMN IF NOT EXISTS cover_image TEXT;
+ALTER TABLE public.curriculum_resources DROP CONSTRAINT IF EXISTS curriculum_resources_category_check;
+ALTER TABLE public.curriculum_resources ADD CONSTRAINT curriculum_resources_category_check CHECK (category IN ('homework', 'exam', 'slide', 'quiz', 'article', 'video'));
+ALTER TABLE public.curriculum_resources DROP CONSTRAINT IF EXISTS curriculum_resources_format_check;
+ALTER TABLE public.curriculum_resources ADD CONSTRAINT curriculum_resources_format_check CHECK (format IN ('DOCX', 'PDF', 'PPTX', 'QUIZ', 'VIDEO', 'ARTICLE', 'LINK'));
 
 -- 2. Bảng lưu trữ phản hồi / báo lỗi từ Học sinh gửi về Bàn Quản Trị
 CREATE TABLE IF NOT EXISTS public.student_feedback (

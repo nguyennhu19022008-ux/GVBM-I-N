@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Download, AlertTriangle, Copy, Check, BookOpen, Clock, FileText, Lightbulb } from 'lucide-react';
+import { X, Download, AlertTriangle, Copy, Check, BookOpen, Clock, FileText, Lightbulb, ExternalLink, Newspaper } from 'lucide-react';
 import type { CurriculumResource } from '../../data/curriculumData';
+import { getYouTubeEmbedUrl, isValidHttpUrl } from '../../utils/mediaUtils';
 
 export interface DocumentPreviewModalProps {
   isOpen: boolean;
@@ -55,6 +56,8 @@ export const DocumentPreviewModal: React.FC<DocumentPreviewModalProps> = ({
   if (!isOpen || !resource) return null;
 
   const preview = resource.fullContentPreview;
+  const youtubeEmbedUrl = getYouTubeEmbedUrl(resource.externalUrl);
+  const hasExternalLink = isValidHttpUrl(resource.externalUrl);
 
   const handleCopySummary = () => {
     const text = `TÀI LIỆU LỊCH SỬ THPT • GVBM BÙI THỊ ĐIỀN
@@ -119,6 +122,58 @@ Thời gian khuyến nghị: ${preview?.estimatedStudyTimeMinutes || 45} phút`;
 
         {/* Modal Body - Scrollable */}
         <div className="p-4 sm:p-8 overflow-y-auto space-y-8 divide-y divide-[#0A1418]/10">
+
+          {/* Embedded Video Player (if YouTube link exists) */}
+          {youtubeEmbedUrl && (
+            <div className="space-y-3">
+              <div className="w-full aspect-video bg-[#0A1418] border border-[#0A1418]/25">
+                <iframe
+                  src={youtubeEmbedUrl}
+                  title={resource.title}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Full Article Body (if provided by teacher) */}
+          {resource.articleBody && (
+            <div className="pt-2 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#9C3B32] uppercase tracking-wider">
+                <Newspaper className="w-4 h-4" />
+                <span>TOÀN VĂN BÀI BÁO &amp; TƯ LIỆU LỊCH SỬ</span>
+              </div>
+              <div className="space-y-4 font-sans text-sm sm:text-base leading-relaxed text-[#0A1418]">
+                {resource.articleBody
+                  .split(/\n+/)
+                  .map((para) => para.trim())
+                  .filter(Boolean)
+                  .map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
+              </div>
+            </div>
+          )}
+
+          {/* External Source Link Banner */}
+          {hasExternalLink && (
+            <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F3EFE5]/60 p-4 border border-[#0A1418]/15">
+              <div className="text-xs font-mono text-[#4A5558] truncate">
+                Liên kết đính kèm: <span className="text-[#0A1418] font-semibold">{resource.externalUrl}</span>
+              </div>
+              <a
+                href={resource.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 bg-[#9C3B32] hover:bg-[#7e2e26] text-white text-xs font-mono font-bold uppercase inline-flex items-center gap-1.5 shrink-0 transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Mở liên kết gốc</span>
+              </a>
+            </div>
+          )}
           
           {/* Section: Overview & Teacher Note */}
           <div className="space-y-4">

@@ -89,7 +89,15 @@ export const DocumentManagerTable: React.FC<DocumentManagerTableProps> = ({
                   {item.title}
                 </td>
                 <td className="py-2.5 px-3 font-mono text-[#687477] uppercase text-[11px]">
-                  {item.category === 'homework' ? 'Bài tập về nhà' : item.category === 'exam' ? 'Đề ôn thi' : 'Slide bài giảng'}
+                  {item.category === 'homework'
+                    ? 'Bài tập về nhà'
+                    : item.category === 'exam'
+                    ? 'Đề ôn thi'
+                    : item.category === 'article'
+                    ? 'Bài báo lịch sử'
+                    : item.category === 'video'
+                    ? 'Video tư liệu'
+                    : 'Slide bài giảng'}
                 </td>
                 <td className="py-2.5 px-3 font-mono text-[#687477]">
                   {item.createdAt}

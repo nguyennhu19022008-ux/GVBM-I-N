@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { UploadCloud, Plus, CheckCircle2, Save, X } from 'lucide-react';
-import type { CurriculumResource, GradeLevel, ResourceCategory } from '../../data/curriculumData';
+import { UploadCloud, Plus, CheckCircle2, Save, X, Link2, Film, Newspaper } from 'lucide-react';
+import type { CurriculumResource, GradeLevel, ResourceCategory, ResourceFormat } from '../../data/curriculumData';
 import { PERIOD_FACETS_BY_GRADE } from '../../data/curriculumData';
+import { getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '../../utils/mediaUtils';
 
 interface DocumentPublisherFormProps {
   onPublish: (newRes: CurriculumResource) => void;
@@ -21,11 +22,13 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
   const [category, setCategory] = useState<ResourceCategory>('homework');
   const [periodFacet, setPeriodFacet] = useState<string>('kc-chong-my');
   const [period, setPeriod] = useState<string>('Kháng chiến chống Mỹ cứu nước');
-  const [format, setFormat] = useState<'DOCX' | 'PDF' | 'PPTX'>('DOCX');
+  const [format, setFormat] = useState<ResourceFormat>('DOCX');
   const [fileSize, setFileSize] = useState<string>('4.5 MB');
   const [estimatedStudyTimeMinutes, setEstimatedStudyTimeMinutes] = useState<number>(40);
   const [teacherNote, setTeacherNote] = useState<string>('');
   const [description, setDescription] = useState<string>('');
+  const [externalUrl, setExternalUrl] = useState<string>('');
+  const [articleBody, setArticleBody] = useState<string>('');
   const [highlightsInput, setHighlightsInput] = useState<string>('Có đáp án chi tiết, Chuẩn ma trận đề thi, File in ấn rõ nét');
   const [successMessage, setSuccessMessage] = useState<string>('');
 
@@ -41,6 +44,8 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
       setFormat((editingResource.format === 'QUIZ' ? 'DOCX' : editingResource.format) || 'DOCX');
       setFileSize(editingResource.fileSize);
       setDescription(editingResource.description);
+      setExternalUrl(editingResource.externalUrl || '');
+      setArticleBody(editingResource.articleBody || '');
       setTeacherNote(editingResource.fullContentPreview?.teacherNote || '');
       setEstimatedStudyTimeMinutes(editingResource.fullContentPreview?.estimatedStudyTimeMinutes || 40);
       setHighlightsInput((editingResource.highlights || []).join(', '));
@@ -66,6 +71,10 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
       .map((h) => h.trim())
       .filter(Boolean);
 
+    const cleanExternalUrl = externalUrl.trim() || undefined;
+    const cleanArticleBody = articleBody.trim() || undefined;
+    const autoCoverImage = cleanExternalUrl ? getYouTubeThumbnailUrl(cleanExternalUrl) || undefined : undefined;
+
     const resourceToSave: CurriculumResource = {
       id: editingResource ? editingResource.id : `custom-${Date.now()}`,
       title: title.trim(),
@@ -75,10 +84,13 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
       periodFacet,
       description: description.trim(),
       format,
-      fileSize: fileSize.trim() || '5.0 MB',
+      fileSize: fileSize.trim() || (category === 'video' ? 'YouTube HD' : category === 'article' ? 'Bài đọc' : '5.0 MB'),
       downloadsCount: editingResource ? editingResource.downloadsCount : 0,
       author: editingResource ? editingResource.author : defaultAuthor || 'GVBM Bùi Thị Điền',
       createdAt: editingResource ? editingResource.createdAt : new Date().toISOString().split('T')[0],
+      externalUrl: cleanExternalUrl,
+      articleBody: cleanArticleBody,
+      coverImage: autoCoverImage || editingResource?.coverImage,
       hasAnswerKey: category === 'exam' || category === 'homework',
       highlights: highlights.length > 0 ? highlights : ['Tài liệu phát hành mới', 'Chuẩn giáo trình THPT'],
       fullContentPreview: {
@@ -107,6 +119,8 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
       setTitle('');
       setDescription('');
       setTeacherNote('');
+      setExternalUrl('');
+      setArticleBody('');
     }
     setTimeout(() => setSuccessMessage(''), 3500);
   };
@@ -192,12 +206,30 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
               id="pub-category"
               name="pubCategory"
               value={category}
-              onChange={(e) => setCategory(e.target.value as ResourceCategory)}
+              onChange={(e) => {
+                const nextCat = e.target.value as ResourceCategory;
+                setCategory(nextCat);
+                if (!editingResource) {
+                  if (nextCat === 'video') {
+                    setFormat('VIDEO');
+                    setFileSize('Video HD');
+                  } else if (nextCat === 'article') {
+                    setFormat('ARTICLE');
+                    setFileSize('Bài đọc');
+                  } else if (nextCat === 'slide') {
+                    setFormat('PPTX');
+                  } else {
+                    setFormat('DOCX');
+                  }
+                }
+              }}
               className="w-full px-3 py-2 bg-white border border-[rgba(16,37,43,0.25)] focus:border-[#9C3B32] text-xs font-mono outline-none text-[#0A1418]"
             >
-              <option value="homework">✎ Bài tập về nhà / Phiếu tuần</option>
-              <option value="exam">✦ Đề thi thử & Ma trận khảo thí</option>
-              <option value="slide">☵ Slide bài giảng điện tử</option>
+              <option value="homework">Bài tập về nhà / Phiếu tuần</option>
+              <option value="exam">Đề thi thử &amp; Ma trận khảo thí</option>
+              <option value="slide">Slide bài giảng điện tử</option>
+              <option value="article">Bài báo lịch sử / Tư liệu đọc</option>
+              <option value="video">Video tư liệu / Bài giảng</option>
             </select>
           </div>
 
@@ -210,12 +242,15 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
               id="pub-format"
               name="pubFormat"
               value={format}
-              onChange={(e) => setFormat(e.target.value as 'DOCX' | 'PDF' | 'PPTX')}
+              onChange={(e) => setFormat(e.target.value as ResourceFormat)}
               className="w-full px-3 py-2 bg-white border border-[rgba(16,37,43,0.25)] focus:border-[#9C3B32] text-xs font-mono outline-none text-[#0A1418]"
             >
-              <option value="DOCX">DOCX (Soạn thảo & In ấn Word)</option>
+              <option value="DOCX">DOCX (Soạn thảo &amp; In ấn Word)</option>
               <option value="PDF">PDF (Tài liệu chuẩn Adobe Reader)</option>
               <option value="PPTX">PPTX (Trình chiếu PowerPoint)</option>
+              <option value="ARTICLE">ARTICLE (Bài báo đọc trực tiếp)</option>
+              <option value="VIDEO">VIDEO (YouTube / Phim tư liệu)</option>
+              <option value="LINK">LINK (Google Drive / Tài liệu ngoài)</option>
             </select>
           </div>
         </div>
@@ -278,6 +313,71 @@ export const DocumentPublisherForm: React.FC<DocumentPublisherFormProps> = ({
             </div>
           </div>
         </div>
+
+        {/* External URL for Video / Article / Slide / Drive */}
+        <div className="p-4 bg-[#F3EFE5]/70 border border-[#9C3B32]/25 space-y-3">
+          <label htmlFor="pub-external-url" className="flex items-center gap-2 text-xs font-mono font-bold text-[#9C3B32] uppercase">
+            <Link2 className="w-4 h-4" />
+            <span>
+              {category === 'video'
+                ? 'Đường dẫn Video YouTube hoặc Google Drive *'
+                : category === 'article'
+                ? 'Đường dẫn Bài báo gốc (Tùy chọn nếu dán toàn văn bên dưới)'
+                : 'Đường dẫn tải tệp / Google Drive / Slides (Tùy chọn)'}
+            </span>
+          </label>
+          <input
+            id="pub-external-url"
+            name="pubExternalUrl"
+            type="url"
+            required={category === 'video'}
+            value={externalUrl}
+            onChange={(e) => setExternalUrl(e.target.value)}
+            placeholder={
+              category === 'video'
+                ? 'https://www.youtube.com/watch?v=...'
+                : 'https://drive.google.com/... hoặc https://baochinhphu.vn/...'
+            }
+            className="w-full px-3.5 py-2.5 bg-white border border-[#0A1418]/25 focus:border-[#9C3B32] text-xs sm:text-sm font-mono outline-none text-[#0A1418]"
+          />
+
+          {getYouTubeEmbedUrl(externalUrl) && (
+            <div className="pt-2 space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#1B4931]">
+                <Film className="w-3.5 h-3.5" />
+                <span>Đã nhận diện Video YouTube — Xem trước trình phát 16:9:</span>
+              </span>
+              <div className="w-full max-w-md aspect-video border border-[#0A1418]/20 bg-[#0A1418]">
+                <iframe
+                  src={getYouTubeEmbedUrl(externalUrl) || ''}
+                  title="Xem trước Video YouTube"
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Full Article Body (when category === 'article') */}
+        {category === 'article' && (
+          <div>
+            <label htmlFor="pub-article-body" className="flex items-center gap-2 text-xs font-mono font-bold text-[#0A1418] uppercase mb-1">
+              <Newspaper className="w-4 h-4 text-[#9C3B32]" />
+              <span>Nội Dung Toàn Văn Bài Báo Lịch Sử (Học sinh đọc trực tiếp trên web)</span>
+            </label>
+            <textarea
+              id="pub-article-body"
+              name="pubArticleBody"
+              rows={6}
+              value={articleBody}
+              onChange={(e) => setArticleBody(e.target.value)}
+              placeholder="Dán toàn bộ nội dung bài báo, phân tích sử liệu hoặc câu chuyện lịch sử tại đây (ngăn cách đoạn bằng dấu xuống dòng)..."
+              className="w-full p-3.5 bg-white border border-[rgba(16,37,43,0.25)] focus:border-[#9C3B32] text-xs sm:text-sm font-sans outline-none leading-relaxed text-[#0A1418]"
+            />
+          </div>
+        )}
 
         {/* Teacher Note */}
         <div>

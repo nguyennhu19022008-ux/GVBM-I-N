@@ -2,12 +2,14 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { GradeSelectionGate } from './GradeSelectionGate';
 import { GradeFilterBar } from './GradeFilterBar';
+import type { FilterCategoryTab } from './GradeFilterBar';
 import { HomeworkSection } from './HomeworkSection';
 import { ExamArchiveSection } from './ExamArchiveSection';
+import { MediaArchiveSection } from './MediaArchiveSection';
 import { QuizStudioSection } from './QuizStudioSection';
 import { DocumentPreviewModal } from './DocumentPreviewModal';
 import { ReportIssueModal } from './ReportIssueModal';
-import type { GradeLevel, ResourceCategory, CurriculumResource } from '../../data/curriculumData';
+import type { GradeLevel, CurriculumResource } from '../../data/curriculumData';
 import { INITIAL_CURRICULUM_RESOURCES, PERIOD_FACETS_BY_GRADE, safeStorage } from '../../data/curriculumData';
 import type { StudentFeedback } from '../../data/feedbackData';
 import type { QuizExam } from '../../data/quizData';
@@ -56,7 +58,7 @@ export const LearningHubView: React.FC<LearningHubViewProps> = ({
   customResources,
 }) => {
   const [activeGrade, setActiveGrade] = useState<GradeLevel>(initialGrade);
-  const [activeCategory, setActiveCategory] = useState<ResourceCategory | 'all'>('all');
+  const [activeCategory, setActiveCategory] = useState<FilterCategoryTab>('all');
   const [activePeriodFacet, setActivePeriodFacet] = useState<string>('all');
   const [activeStatusFilter, setActiveStatusFilter] = useState<'all' | 'bookmarked' | 'completed' | 'unattempted'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -143,7 +145,11 @@ export const LearningHubView: React.FC<LearningHubViewProps> = ({
   const gradeMeta = GRADE_HEADER_META[activeGrade];
 
   const filteredResources = gradeResources.filter((res) => {
-    if (activeCategory !== 'all' && res.category !== activeCategory) return false;
+    if (activeCategory === 'media') {
+      if (res.category !== 'video' && res.category !== 'article' && res.category !== 'slide') return false;
+    } else if (activeCategory !== 'all' && res.category !== activeCategory) {
+      return false;
+    }
 
     if (activePeriodFacet !== 'all') {
       const currentFacets = PERIOD_FACETS_BY_GRADE[activeGrade] || [];
@@ -306,6 +312,22 @@ Chúc các em học sinh Khối ${res.grade} ôn tập hiệu quả và đạt �
               onPreview={(res) => setPreviewResource(res)}
               onReportIssue={handleOpenReport}
               onDownload={handleDownload}
+            />
+          )}
+
+          {(activeCategory === 'media' ||
+            (activeCategory === 'all' &&
+              filteredResources.some(
+                (r) => r.category === 'video' || r.category === 'article' || r.category === 'slide'
+              ))) && (
+            <MediaArchiveSection
+              resources={filteredResources}
+              bookmarkedIds={bookmarkedIds}
+              completedIds={completedIds}
+              onToggleBookmark={handleToggleBookmark}
+              onToggleComplete={handleToggleComplete}
+              onPreview={(res) => setPreviewResource(res)}
+              onReportIssue={handleOpenReport}
             />
           )}
 
