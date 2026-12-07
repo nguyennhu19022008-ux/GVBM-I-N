@@ -1,20 +1,18 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Calendar, Flag, BookOpen, User, Lightbulb, ExternalLink, Download } from 'lucide-react';
+import { X, Calendar, Flag, BookOpen, User, Lightbulb } from 'lucide-react';
 import type { TimelineEvent } from '../data/historyData';
 
 interface TimelineDetailModalProps {
   event: TimelineEvent | null;
   onClose: () => void;
-  onGoToQuiz: (quizId?: string) => void;
-  onGoToDownload: (resourceId?: string) => void;
+  onGoToQuiz?: (quizId?: string) => void;
+  onGoToDownload?: (resourceId?: string) => void;
 }
 
 export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
   event,
   onClose,
-  onGoToQuiz,
-  onGoToDownload,
 }) => {
   useEffect(() => {
     if (event) {
@@ -219,29 +217,12 @@ export const TimelineDetailModal: React.FC<TimelineDetailModalProps> = ({
               ))}
             </div>
 
-            <div className="flex items-center gap-3 w-full sm:w-auto">
-              <button
-                onClick={() => {
-                  onClose();
-                  onGoToDownload(event.relatedResourceId);
-                }}
-                className="w-1/2 sm:w-auto px-4 py-2.5 bg-transparent border border-[#0A1418]/30 hover:border-[#0A1418] text-[#0A1418] text-xs sm:text-sm font-semibold transition-colors cursor-pointer rounded-none flex items-center justify-center gap-1.5"
-              >
-                <Download className="w-4 h-4 text-[#9C3B32]" />
-                <span>Tài Liệu Mốc Này</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  onClose();
-                  onGoToQuiz(event.relatedQuizId);
-                }}
-                className="w-1/2 sm:w-auto px-5 py-2.5 bg-[#9C3B32] hover:bg-[#7e2e26] text-white text-xs sm:text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer rounded-none"
-              >
-                <span>Luyện Trắc Nghiệm Ngay</span>
-                <ExternalLink className="w-4 h-4 text-[#E5C985]" />
-              </button>
-            </div>
+            <button
+              onClick={onClose}
+              className="px-5 py-2.5 bg-[#0A1418] hover:bg-[#9C3B32] text-[#FAF8F1] text-xs sm:text-sm font-bold transition-colors cursor-pointer rounded-none"
+            >
+              Đóng hồ sơ
+            </button>
           </div>
 
         </div>

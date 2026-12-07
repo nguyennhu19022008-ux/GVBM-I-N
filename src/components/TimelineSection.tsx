@@ -4,8 +4,6 @@ import {
   Calendar,
   ChevronRight,
   Filter,
-  ExternalLink,
-  Download,
   Maximize2,
   BookOpen,
   Sparkles,
@@ -17,8 +15,8 @@ import type { TimelineEvent } from '../data/historyData';
 
 interface TimelineSectionProps {
   onSelectEventDetail: (event: TimelineEvent) => void;
-  onGoToQuiz: (quizId?: string) => void;
-  onGoToDownload: (resourceId?: string) => void;
+  onGoToQuiz?: (quizId?: string) => void;
+  onGoToDownload?: (resourceId?: string) => void;
 }
 
 const GRADE_FILTERS: { id: 'all' | '10' | '11' | '12'; label: string }[] = [
@@ -30,8 +28,6 @@ const GRADE_FILTERS: { id: 'all' | '10' | '11' | '12'; label: string }[] = [
 
 export const TimelineSection: React.FC<TimelineSectionProps> = ({
   onSelectEventDetail,
-  onGoToQuiz,
-  onGoToDownload,
 }) => {
   const [selectedGrade, setSelectedGrade] = useState<'all' | '10' | '11' | '12'>('all');
   const [selectedPeriod, setSelectedPeriod] = useState<string>('all');
@@ -405,24 +401,6 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
                     <Maximize2 className="w-3.5 h-3.5 text-[#E5C985]" />
                     <span>Đọc toàn văn (Bối cảnh, Diễn biến, Ý nghĩa)</span>
                   </button>
-
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      onClick={() => onGoToDownload(activeEvent.relatedResourceId)}
-                      className="px-4 py-2 rounded-full bg-[#0A1418]/6 hover:bg-[#0A1418]/12 text-[#0A1418] hover:text-[#9C3B32] text-xs font-mono font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Download className="w-3.5 h-3.5 text-[#9C3B32]" />
-                      <span>Tải đề cương</span>
-                    </button>
-
-                    <button
-                      onClick={() => onGoToQuiz(activeEvent.relatedQuizId)}
-                      className="px-5 py-2 rounded-full bg-[#9C3B32] hover:bg-[#7A2820] text-white text-xs font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
-                    >
-                      <span>Luyện trắc nghiệm</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-[#E5C985]" />
-                    </button>
-                  </div>
                 </div>
               </div>
             )}
