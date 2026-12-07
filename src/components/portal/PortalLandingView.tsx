@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { GraduationCap, ArrowRight, Flame, Clock } from 'lucide-react';
+import { GraduationCap, ArrowRight, Flame, Clock, Search, X } from 'lucide-react';
 import { CinematicFilmstripReel } from './CinematicFilmstripReel';
 import { TeacherProfileSection } from './TeacherProfileSection';
 import { WartimeStoriesSection } from './WartimeStoriesSection';
@@ -8,7 +8,7 @@ import { TimelineSection } from '../TimelineSection';
 import { MediaArchiveSection } from '../learning/MediaArchiveSection';
 import { DocumentPreviewModal } from '../learning/DocumentPreviewModal';
 import type { TimelineEvent } from '../../data/historyData';
-import type { CurriculumResource, GradeLevel } from '../../data/curriculumData';
+import type { CurriculumResource } from '../../data/curriculumData';
 import { INITIAL_CURRICULUM_RESOURCES, safeStorage } from '../../data/curriculumData';
 import { useCinematicScroll } from '../../utils/useCinematicScroll';
 
@@ -33,7 +33,7 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
 }) => {
   useCinematicScroll(isRevealed);
 
-  const [mediaGradeFilter, setMediaGradeFilter] = useState<GradeLevel | 'all'>('all');
+  const [mediaSearchQuery, setMediaSearchQuery] = useState<string>('');
   const [previewMedia, setPreviewMedia] = useState<CurriculumResource | null>(null);
   const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() =>
     safeStorage.get<string[]>('dam_me_lich_su_bookmarks', [])
@@ -47,8 +47,16 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
     INITIAL_CURRICULUM_RESOURCES.forEach((r) => map.set(r.id, r));
     customResources.forEach((r) => map.set(r.id, r));
     const list = Array.from(map.values());
-    return mediaGradeFilter === 'all' ? list : list.filter((r) => r.grade === mediaGradeFilter);
-  }, [customResources, mediaGradeFilter]);
+    const q = mediaSearchQuery.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(
+      (r) =>
+        r.title.toLowerCase().includes(q) ||
+        r.description.toLowerCase().includes(q) ||
+        r.period.toLowerCase().includes(q) ||
+        (r.articleBody && r.articleBody.toLowerCase().includes(q))
+    );
+  }, [customResources, mediaSearchQuery]);
 
   const handleToggleBookmark = (id: string) => {
     setBookmarkedIds((prev) => {
@@ -329,27 +337,43 @@ export const PortalLandingView: React.FC<PortalLandingViewProps> = ({
       {/* ===================================================================== */}
       <div id="media-archive-section" className="w-full bg-[#FAF8F1] border-b border-[#0A1418]/12">
         <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 py-12 lg:py-16 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          >
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#4A5558]">
-              Lọc nhanh theo khối lớp:
+              Tra cứu nhanh tư liệu đa phương tiện:
             </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {(['all', '10', '11', '12'] as const).map((g) => (
-                <button
-                  key={g}
-                  type="button"
-                  onClick={() => setMediaGradeFilter(g)}
-                  className={`px-3.5 py-1.5 text-xs font-mono font-bold uppercase transition-colors cursor-pointer border ${
-                    mediaGradeFilter === g
-                      ? 'bg-[#0A1418] text-[#FAF8F1] border-[#0A1418]'
-                      : 'bg-white text-[#0A1418] border-[#0A1418]/20 hover:border-[#9C3B32]'
-                  }`}
-                >
-                  {g === 'all' ? 'Tất cả khối' : `Khối ${g}`}
-                </button>
-              ))}
+            <div className="flex items-center w-full sm:w-auto sm:min-w-[380px]">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-[#4A5558] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={mediaSearchQuery}
+                  onChange={(e) => setMediaSearchQuery(e.target.value)}
+                  placeholder="Tìm video, bài báo lịch sử, slide..."
+                  className="w-full pl-9 pr-8 py-2 bg-white border border-[#0A1418]/25 focus:border-[#9C3B32] text-xs sm:text-sm font-sans text-[#0A1418] outline-none"
+                />
+                {mediaSearchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setMediaSearchQuery('')}
+                    aria-label="Xóa từ khóa"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4A5558] hover:text-[#9C3B32] cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              <button
+                type="submit"
+                className="px-4 py-2 bg-[#0A1418] hover:bg-[#9C3B32] text-[#FAF8F1] text-xs font-mono font-bold uppercase border border-[#0A1418] hover:border-[#9C3B32] transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1.5"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Tìm kiếm</span>
+              </button>
             </div>
-          </div>
+          </form>
 
           <MediaArchiveSection
             resources={allMediaCandidates}
